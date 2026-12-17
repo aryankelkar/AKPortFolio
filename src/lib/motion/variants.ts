@@ -198,9 +198,32 @@ export const cardHoverVariants: Variants = {
     y: -4,
     scale: 1.008,
     transition: {
-      duration: DURATIONS.smallContent,
+      duration: DURATIONS.cardHover,
       ease: EASINGS.softCinematic,
     },
   },
 };
+
+/**
+ * Reduced-motion-safe wrapper: collapses spatial travel & clips to instant visibility
+ * when `prefers-reduced-motion` is active, preserving full component readability.
+ */
+export function getReducedMotionVariants(
+  variants: Variants,
+  shouldReduceMotion: boolean | null
+): Variants {
+  if (!shouldReduceMotion) {
+    return variants;
+  }
+
+  return {
+    initial: { opacity: 1, y: 0, scale: 1 },
+    enter: { opacity: 1, y: 0, scale: 1, transition: { duration: 0 } },
+    exit: { opacity: 1, y: 0, scale: 1, transition: { duration: 0 } },
+    hidden: { opacity: 1, y: 0, scale: 1 },
+    visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0 } },
+    rest: { y: 0, scale: 1, transition: { duration: 0 } },
+    hover: { y: 0, scale: 1, transition: { duration: 0 } },
+  };
+}
 

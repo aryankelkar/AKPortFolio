@@ -7,7 +7,7 @@ import { ArrowRight, Filter, ChevronLeft, ChevronRight, Layers, Cpu } from "luci
 import { projectsData } from "@/data/projects";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { CINEMATIC_EASING } from "@/lib/motion";
+import { EASINGS, DURATIONS, getAccessibleTransition } from "@/lib/motion";
 
 interface ProjectGalleryProps {
   initialLimit?: number;
@@ -45,6 +45,7 @@ export function ProjectGallery({
   const pageSize = initialLimit || 3;
   const totalPages = Math.ceil(filteredProjects.length / pageSize);
   const activePageIndex = Math.min(currentPage, Math.max(0, totalPages - 1));
+  const totalArchiveCount = String(projectsData.length).padStart(2, "0");
 
   const displayedProjects = initialLimit
     ? filteredProjects.slice(activePageIndex * pageSize, (activePageIndex + 1) * pageSize)
@@ -74,9 +75,9 @@ export function ProjectGallery({
             {initialLimit && (
               <Link
                 href="/work"
-                className="group inline-flex items-center gap-2 font-code text-xs uppercase tracking-widest text-[#8387C3] hover:text-[#F0EEF4] shrink-0 pb-2 transition-colors"
+                className="link-editorial group inline-flex items-center gap-2 font-code text-xs uppercase tracking-widest text-[#A5A0DC] hover:text-[#F0EEF4] shrink-0 pb-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A5A0DC] rounded-xs"
               >
-                <span>VIEW COMPLETE ARCHIVE (07)</span>
+                <span>VIEW COMPLETE ARCHIVE ({totalArchiveCount})</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
             )}
@@ -86,7 +87,7 @@ export function ProjectGallery({
         {/* Observatory Telemetry Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 mb-8 rounded-xl bg-[#111218] border border-[rgba(255,255,255,0.06)] text-xs font-code text-[#9A9EB8]">
           <div className="flex items-center gap-3">
-            <span className="flex items-center gap-1.5 text-[#8387C3]">
+            <span className="flex items-center gap-1.5 text-[#A5A0DC]">
               <Layers className="w-3.5 h-3.5" />
               <span className="uppercase font-semibold tracking-wider">DOMAIN OBSERVATORY</span>
             </span>
@@ -96,7 +97,7 @@ export function ProjectGallery({
 
           <div className="hidden sm:flex items-center gap-3 text-[11px] text-[#A5A9C0]">
             <span className="flex items-center gap-1.5">
-              <Cpu className="w-3 h-3 text-cyan-400" />
+              <Cpu className="w-3 h-3 text-[#7CE8FF]" />
               <span>OR-Tools SCIP · FastAPI · SQLite WAL · PEFT</span>
             </span>
           </div>
@@ -104,27 +105,36 @@ export function ProjectGallery({
 
         {/* Category Filters if enabled */}
         {showFilters && (
-          <div className="flex flex-wrap items-center gap-2 mb-10 pb-4 border-b border-[rgba(255,255,255,0.08)]">
+          <div
+            role="group"
+            aria-label="Filter projects by domain"
+            className="flex flex-wrap items-center gap-2 mb-10 pb-4 border-b border-[rgba(255,255,255,0.08)]"
+          >
             <div className="flex items-center gap-1.5 text-xs font-code text-[#8A8CAC] mr-2">
-              <Filter className="w-3.5 h-3.5 text-[#8387C3]" />
+              <Filter className="w-3.5 h-3.5 text-[#A5A0DC]" />
               <span>FILTER:</span>
             </div>
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => {
-                  setSelectedCategory(cat);
-                  setCurrentPage(0);
-                }}
-                className={`font-code text-xs px-3.5 py-1.5 rounded-full transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8387C3] ${
-                  selectedCategory === cat
-                    ? "bg-[#8387C3] text-[#101116] font-semibold shadow-md shadow-[#8387C3]/20"
-                    : "bg-[#171924] text-[#959BB5] hover:text-[#F0EEF4] border border-[rgba(255,255,255,0.08)]"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
+            {categories.map((cat) => {
+              const isSelected = selectedCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => {
+                    setSelectedCategory(cat);
+                    setCurrentPage(0);
+                  }}
+                  className={`btn-fluid font-code text-xs px-3.5 py-1.5 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A5A0DC] ${
+                    isSelected
+                      ? "bg-[#A5A0DC] text-[#101116] font-semibold shadow-md shadow-[#A5A0DC]/20"
+                      : "bg-[#171924] text-[#A5A9C0] hover:text-[#F0EEF4] border border-[rgba(255,255,255,0.08)] hover:border-[rgba(165,160,220,0.35)]"
+                  }`}
+                >
+                  {cat}
+                </button>
+              );
+            })}
           </div>
         )}
 
@@ -137,7 +147,10 @@ export function ProjectGallery({
                 initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -16 }}
-                transition={{ duration: 0.42, ease: CINEMATIC_EASING }}
+                transition={getAccessibleTransition(
+                  { duration: DURATIONS.smallContent, ease: EASINGS.smoothEditorial },
+                  shouldReduceMotion
+                )}
                 className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch"
               >
                 {displayedProjects.map((project, idx) => (
@@ -158,7 +171,7 @@ export function ProjectGallery({
                   type="button"
                   onClick={handlePrevPage}
                   aria-label="Previous Project Page"
-                  className="btn-fluid p-2 rounded-full bg-[#171924] hover:bg-[#8387C3] hover:text-[#101116] text-[#F0EEF4] border border-[rgba(255,255,255,0.08)] transition-all"
+                  className="btn-fluid p-2 rounded-full bg-[#171924] hover:bg-[#A5A0DC] hover:text-[#101116] text-[#F0EEF4] border border-[rgba(255,255,255,0.08)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A5A0DC] transition-colors"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -170,9 +183,10 @@ export function ProjectGallery({
                       type="button"
                       onClick={() => setCurrentPage(pIdx)}
                       aria-label={`Go to page ${pIdx + 1}`}
-                      className={`h-2 rounded-full transition-all ${
+                      aria-current={activePageIndex === pIdx ? "true" : undefined}
+                      className={`h-2 rounded-full transition-[width,background-color,box-shadow] duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A5A0DC] ${
                         activePageIndex === pIdx
-                          ? "w-6 bg-[#8387C3] shadow-[0_0_8px_rgba(131,135,195,0.6)]"
+                          ? "w-6 bg-[#A5A0DC] shadow-[0_0_8px_rgba(165,160,220,0.6)]"
                           : "w-2 bg-white/20 hover:bg-white/40"
                       }`}
                     />
@@ -183,7 +197,7 @@ export function ProjectGallery({
                   type="button"
                   onClick={handleNextPage}
                   aria-label="Next Project Page"
-                  className="btn-fluid p-2 rounded-full bg-[#171924] hover:bg-[#8387C3] hover:text-[#101116] text-[#F0EEF4] border border-[rgba(255,255,255,0.08)] transition-all"
+                  className="btn-fluid p-2 rounded-full bg-[#171924] hover:bg-[#A5A0DC] hover:text-[#101116] text-[#F0EEF4] border border-[rgba(255,255,255,0.08)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A5A0DC] transition-colors"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -191,16 +205,28 @@ export function ProjectGallery({
             )}
           </div>
         ) : (
-          <div className="space-y-8 sm:space-y-12">
-            {displayedProjects.map((project, idx) => (
-              <ProjectCard
-                key={project.slug}
-                project={project}
-                layout={project.featured ? "featured" : "compact"}
-                index={idx}
-              />
-            ))}
-          </div>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={selectedCategory}
+              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
+              transition={getAccessibleTransition(
+                { duration: DURATIONS.nav, ease: EASINGS.smoothEditorial },
+                shouldReduceMotion
+              )}
+              className="space-y-8 sm:space-y-12"
+            >
+              {displayedProjects.map((project, idx) => (
+                <ProjectCard
+                  key={project.slug}
+                  project={project}
+                  layout={project.featured ? "featured" : "compact"}
+                  index={idx}
+                />
+              ))}
+            </motion.div>
+          </AnimatePresence>
         )}
 
         {displayedProjects.length === 0 && (
@@ -209,8 +235,9 @@ export function ProjectGallery({
               No projects found in this domain.
             </p>
             <button
+              type="button"
               onClick={() => setSelectedCategory("All")}
-              className="mt-4 font-code text-xs text-[#8387C3] underline"
+              className="btn-fluid mt-4 font-code text-xs uppercase tracking-wider px-4 py-2 rounded-full bg-[#111218] text-[#A5A0DC] hover:text-[#F0EEF4] border border-[rgba(165,160,220,0.3)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A5A0DC]"
             >
               Reset filter
             </button>

@@ -17,6 +17,7 @@ import {
   cinematicTransition,
   cardHoverTransition,
   DEFAULT_TRANSITION,
+  getAccessibleTransition,
 } from "./transitions";
 import {
   fadeUpVariants,
@@ -29,6 +30,7 @@ import {
   sectionEntranceVariants,
   pageTransitionVariants,
   cardHoverVariants,
+  getReducedMotionVariants,
 } from "./variants";
 
 export const MOTION_TOKENS = {
@@ -41,6 +43,10 @@ export const MOTION_TOKENS = {
   stagger: STAGGER_INTERVALS,
   mediaQuery: {
     reducedMotion: REDUCED_MOTION_QUERY,
+  },
+  helpers: {
+    getAccessibleTransition,
+    getReducedMotionVariants,
   },
   transitions: {
     button: buttonTransition,

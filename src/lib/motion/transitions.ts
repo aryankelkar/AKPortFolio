@@ -45,7 +45,7 @@ export const cinematicTransition: Transition = {
 };
 
 export const cardHoverTransition: Transition = {
-  duration: 0.28,
+  duration: DURATIONS.cardHover,
   ease: EASINGS.softCinematic,
 };
 
@@ -53,4 +53,14 @@ export const DEFAULT_TRANSITION: Transition = {
   duration: DURATIONS.heading,
   ease: EASINGS.smoothEditorial,
 };
+
+/**
+ * Returns an instantaneous zero-duration transition when reduced motion is enabled.
+ */
+export function getAccessibleTransition(
+  transition: Transition,
+  shouldReduceMotion: boolean | null
+): Transition {
+  return shouldReduceMotion ? { duration: 0 } : transition;
+}
 

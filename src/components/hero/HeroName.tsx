@@ -1,10 +1,28 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { useState, useEffect, useRef, useCallback, useId } from "react";
 import { useReducedMotion } from "motion/react";
+import { Sora, Allura } from "next/font/google";
+
+const soraDisplay = Sora({
+  weight: "700",
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-hero-display",
+});
+
+const alluraSignature = Allura({
+  weight: "400",
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-hero-signature",
+});
 
 const LINE_1 = ["A", "R", "Y", "A", "N"];
 const LINE_2 = ["K", "E", "L", "K", "A", "R", "."];
+const SIGNATURE_TEXT = "Kelkar.";
+// Proportional horizontal ink advance stops matching connected Allura "Kelkar." glyphs
+const SIGNATURE_REVEAL_PCT = [0, 31, 44, 55, 69, 83, 94, 100] as const;
 
 export type HeroAnimPhase =
   | "IDLE"
@@ -38,6 +56,9 @@ interface AnimState {
 
 export function HeroName() {
   const shouldReduceMotion = useReducedMotion();
+  const uid = useId().replace(/:/g, "");
+  const underlineGradId = `hero-underline-${uid}`;
+  const sparkGradId = `hero-spark-${uid}`;
 
   const [animState, setAnimState] = useState<AnimState>(() => ({
     phase: shouldReduceMotion ? "COMPLETE" : "INTRO",
@@ -56,7 +77,17 @@ export function HeroName() {
   // Sequential, deterministic typewriter & initial glitch scheduler
   useEffect(() => {
     if (shouldReduceMotion) {
-      return;
+      const t = setTimeout(() => {
+        setAnimState({
+          phase: "COMPLETE",
+          chars1: LINE_1.length,
+          chars2: LINE_2.length,
+          cursorLine: 2,
+          showCursor: false,
+          isGlitching: false,
+        });
+      }, 0);
+      return () => clearTimeout(t);
     }
 
     let isCancelled = false;
@@ -240,6 +271,40 @@ export function HeroName() {
   const showCursor = animState.showCursor && !shouldReduceMotion;
   const cursorLine = animState.cursorLine;
   const showPostRevealSheen = animState.phase === "COMPLETE" && !shouldReduceMotion;
+  const isSignatureStarted = shouldReduceMotion || animState.chars2 > 0;
+  const isSignatureComplete = shouldReduceMotion || animState.chars2 >= LINE_2.length;
+  const signatureRevealPct = shouldReduceMotion
+    ? 100
+    : (SIGNATURE_REVEAL_PCT[Math.min(animState.chars2, LINE_2.length)] ?? 100);
+
+  // Coordinate signature underline, brackets, and star highlights with existing reveal state
+  const underlineDashOffset = shouldReduceMotion
+    ? 0
+    : animState.chars2 <= 2
+      ? 380
+      : animState.chars2 === 3
+        ? 295
+        : animState.chars2 === 4
+          ? 215
+          : animState.chars2 === 5
+            ? 135
+            : animState.chars2 === 6
+              ? 55
+              : 0;
+  const underlineOpacity = shouldReduceMotion
+    ? 0.86
+    : animState.chars2 <= 2
+      ? 0
+      : animState.chars2 < LINE_2.length
+        ? 0.62
+        : 0.86;
+
+  const showCornerBrackets =
+    Boolean(shouldReduceMotion) ||
+    animState.phase === "GLITCH_BURST" ||
+    animState.phase === "COMPLETE";
+  const showSignatureSparkle = Boolean(shouldReduceMotion) || isSignatureComplete;
+  const isHighlightSweeping = Boolean(!shouldReduceMotion && sweepActive);
 
   const isGlitching = (animState.isGlitching || ambientGlitch) && !shouldReduceMotion;
   const glitchModifierClass = animState.isGlitching
@@ -248,33 +313,57 @@ export function HeroName() {
       ? "hero-glitch-ambient"
       : "";
 
+  const underlinePathD = "M 14 31 C 122 22, 254 14, 408 28";
+
   return (
     <h1
       aria-label="Aryan Kelkar."
       onMouseEnter={handleInteraction}
       onFocus={handleInteraction}
       tabIndex={0}
-      className={`font-display-editorial text-[2.85rem] sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.5rem] 2xl:text-[7.1rem] font-normal tracking-[-0.025em] text-[#F0EEF4] leading-[0.92] select-none relative w-fit group cursor-default outline-none focus-visible:ring-1 focus-visible:ring-[#A5A0DC]/45 rounded-sm transition-colors duration-200 ${isGlitching ? glitchModifierClass : ""
+      className={`${soraDisplay.variable} ${alluraSignature.variable} font-display-editorial text-[2.45rem] sm:text-[3.8rem] md:text-[4.65rem] lg:text-[5.5rem] xl:text-[6.25rem] 2xl:text-[6.9rem] font-bold text-[#F4EEE8] leading-[0.9] select-none relative w-fit group cursor-default outline-none focus-visible:ring-1 focus-visible:ring-[#D9B9FF]/45 rounded-sm transition-colors duration-200 ${isGlitching ? glitchModifierClass : ""
         }`}
     >
       {/* Screen-reader only accessible label */}
       <span className="sr-only">Aryan Kelkar.</span>
 
-      {/* Main Visible Typography Layer with Effect C: Micro-Jitter & Effect D: Frame Corruption Flash */}
-      <span
+      {/* Subtle Upper-Left & Lower-Left Corner Framing Brackets framing the full lockup (z-20) */}
+      <svg
         aria-hidden="true"
-        className={`block relative transition-opacity duration-300 ${animState.isGlitching && !shouldReduceMotion ? "hero-base-jitter-flash" : ""
+        focusable="false"
+        viewBox="0 0 18 18"
+        fill="none"
+        className={`pointer-events-none absolute -top-[0.18em] -left-[0.26em] sm:-left-[0.4em] h-[0.24em] w-[0.24em] text-[#C5A6FF] z-20 hero-corner-bracket ${showCornerBrackets ? "hero-corner-bracket--visible" : ""
           }`}
       >
-        {/* Line 1: ARYAN — upright high-contrast Bodoni Moda (weight 500) */}
+        <path d="M 1 17 V 1 H 17" stroke="currentColor" strokeWidth="1.3" strokeLinecap="square" />
+      </svg>
+      <svg
+        aria-hidden="true"
+        focusable="false"
+        viewBox="0 0 18 18"
+        fill="none"
+        className={`pointer-events-none absolute -bottom-[0.22em] -left-[0.26em] sm:-left-[0.4em] h-[0.24em] w-[0.24em] text-[#C5A6FF] z-20 hero-corner-bracket ${showCornerBrackets ? "hero-corner-bracket--visible" : ""
+          }`}
+      >
+        <path d="M 1 1 V 17 H 17" stroke="currentColor" strokeWidth="1.3" strokeLinecap="square" />
+      </svg>
+
+      {/* LAYER 2 (z-10, above orbital line): Typography Stack with Physical Jitter */}
+      <span
+        aria-hidden="true"
+        className={`block relative z-10 transition-opacity duration-300 ${animState.isGlitching && !shouldReduceMotion ? "hero-base-jitter-flash" : ""
+          }`}
+      >
+        {/* Line 1: ARYAN — bold geometric contemporary display (Sora Bold 700) */}
         <span
-          className="hero-glitch-line block w-fit font-medium whitespace-nowrap overflow-visible drop-shadow-[0_2px_14px_rgba(5,4,10,0.45)]"
+          className={`hero-glitch-line hero-glitch-line--display ${soraDisplay.className} block w-fit font-bold tracking-[0.044em] leading-[0.88] text-[#F4EEE8] whitespace-nowrap overflow-visible drop-shadow-[0_2px_14px_rgba(5,4,10,0.52)]`}
           data-text="ARYAN"
         >
           {/* Cursor at position 0 before typing begins */}
           {showCursor && cursorLine === 1 && animState.chars1 === 0 && (
             <span className="inline-block w-0 relative align-baseline">
-              <span className="absolute left-0 bottom-[0.1em] h-[0.78em] w-[2px] sm:w-[2.5px] lg:w-[3px] bg-[#A5A0DC] shadow-[0_0_8px_rgba(165,160,220,0.65)] hero-cursor-blink pointer-events-none" />
+              <span className="absolute left-0 bottom-[0.06em] h-[0.76em] w-[2px] sm:w-[2.5px] lg:w-[3px] bg-[#C5A6FF] shadow-[0_0_8px_rgba(167,122,255,0.65)] hero-cursor-blink pointer-events-none" />
             </span>
           )}
 
@@ -284,7 +373,7 @@ export function HeroName() {
             return (
               <span key={`l1-${index}`} className="inline-block relative">
                 <span
-                  className={`inline-block transition-[opacity,transform,filter] duration-135 ease-out ${isRevealed
+                  className={`inline-block hero-aryan-ink transition-[opacity,transform,filter] duration-135 ease-out ${isRevealed
                     ? "opacity-100 translate-y-0 filter-none"
                     : "opacity-0 translate-y-[3px] blur-[0.75px]"
                     }`}
@@ -300,52 +389,115 @@ export function HeroName() {
                   </span>
                 )}
                 {hasCursor && (
-                  <span className="absolute left-full bottom-[0.1em] h-[0.78em] w-[2px] sm:w-[2.5px] lg:w-[3px] bg-[#A5A0DC] shadow-[0_0_8px_rgba(165,160,220,0.65)] hero-cursor-blink pointer-events-none" />
+                  <span className="absolute left-full bottom-[0.06em] h-[0.76em] w-[2px] sm:w-[2.5px] lg:w-[3px] bg-[#C5A6FF] shadow-[0_0_8px_rgba(167,122,255,0.65)] hero-cursor-blink pointer-events-none" />
                 )}
               </span>
             );
           })}
         </span>
 
-        {/* Line 2: KELKAR. — expressive italic Bodoni Moda (weight 400, 1.06em) */}
-        <span
-          className="hero-glitch-line block w-fit mt-[0.04em] pr-[0.08em] text-[1.06em] italic font-normal tracking-[-0.02em] whitespace-nowrap overflow-visible text-[#A5A0DC] transition-colors duration-300 group-hover:text-[#BAB5EB] drop-shadow-[0_2px_16px_rgba(5,4,10,0.5)]"
-          data-text="KELKAR."
-        >
-          {/* Cursor at position 0 before typing begins on line 2 */}
-          {showCursor && cursorLine === 2 && animState.chars2 === 0 && (
-            <span className="inline-block w-0 relative align-baseline">
-              <span className="absolute left-0 bottom-[0.1em] h-[0.78em] w-[2px] sm:w-[2.5px] lg:w-[3px] bg-[#A5A0DC] shadow-[0_0_8px_rgba(165,160,220,0.65)] hero-cursor-blink pointer-events-none" />
+        {/* Line 2: Kelkar. — expressive slanted signature with deliberate air gap & shared optical axis */}
+        <span className="block relative w-fit mt-[0.08em] sm:mt-[0.11em] -ml-[0.06em] sm:-ml-[0.08em]">
+          <span className="inline-block hero-signature-tilt">
+            <span
+              className={`hero-glitch-line hero-glitch-line--signature hero-signature-ink ${alluraSignature.className} inline-block relative pl-[0.12em] pr-[0.16em] pt-[0.08em] pb-[0.18em] text-[1.18em] sm:text-[1.21em] leading-[0.88] font-normal tracking-[0.022em] whitespace-nowrap overflow-visible drop-shadow-[0_3px_10px_rgba(6,5,12,0.88)] transition-[opacity,clip-path,filter] duration-150 ease-out ${isSignatureStarted ? "opacity-100" : "opacity-0"
+                }`}
+              style={
+                isSignatureComplete
+                  ? undefined
+                  : {
+                    clipPath: `inset(-0.34em ${100 - signatureRevealPct}% -0.34em -0.24em)`,
+                  }
+              }
+              data-text={SIGNATURE_TEXT}
+            >
+              {SIGNATURE_TEXT}
+              {showPostRevealSheen && (
+                <span className="hero-spectral-sheen-word" aria-hidden="true">
+                  {SIGNATURE_TEXT}
+                </span>
+              )}
             </span>
+          </span>
+
+          {/* Cursor tracking connected pen advance during TYPING_KELKAR */}
+          {showCursor && cursorLine === 2 && (
+            <span
+              className="absolute bottom-[0.34em] h-[0.62em] w-[2px] sm:w-[2.5px] lg:w-[3px] bg-[#D9B9FF] shadow-[0_0_6px_rgba(217,185,255,0.7)] hero-cursor-blink pointer-events-none transition-[left] duration-100 ease-out"
+              style={{
+                left: `calc(0.12em + (100% - 0.28em) * ${signatureRevealPct / 100})`,
+              }}
+            />
           )}
 
-          {LINE_2.map((char, index) => {
-            const isRevealed = shouldReduceMotion || index < animState.chars2;
-            const hasCursor = showCursor && cursorLine === 2 && animState.chars2 === index + 1;
-            return (
-              <span key={`l2-${index}`} className="inline-block relative">
-                <span
-                  className={`inline-block transition-[opacity,transform,filter] duration-135 ease-out ${isRevealed
-                    ? "opacity-100 translate-y-0 filter-none"
-                    : "opacity-0 translate-y-[3px] blur-[0.75px]"
-                    }`}
-                >
-                  {char}
-                </span>
-                {showPostRevealSheen && isRevealed && (
-                  <span
-                    className="hero-spectral-sheen-char"
-                    style={{ animationDelay: `${450 + index * 42}ms` }}
-                  >
-                    {char}
-                  </span>
-                )}
-                {hasCursor && (
-                  <span className="absolute left-full bottom-[0.1em] h-[0.78em] w-[2px] sm:w-[2.5px] lg:w-[3px] bg-[#A5A0DC] shadow-[0_0_8px_rgba(165,160,220,0.65)] hero-cursor-blink pointer-events-none" />
-                )}
-              </span>
-            );
-          })}
+          {/* LAYER 3 (z-20): Extended Signature Underline SVG sitting clearly below Kelkar. */}
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            viewBox="0 0 420 46"
+            fill="none"
+            className="pointer-events-none absolute left-[0.04em] top-[78%] sm:top-[80%] h-[0.36em] w-[112%] sm:w-[116%] overflow-visible z-20"
+          >
+            <defs>
+              <linearGradient id={underlineGradId} x1="0%" y1="50%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#9872E8" stopOpacity="0.16" />
+                <stop offset="20%" stopColor="#B58AFF" stopOpacity="0.82" />
+                <stop offset="56%" stopColor="#FFF9F0" stopOpacity="1" />
+                <stop offset="78%" stopColor="#D9B9FF" stopOpacity="0.84" />
+                <stop offset="100%" stopColor="#9872E8" stopOpacity="0" />
+              </linearGradient>
+              <radialGradient id={sparkGradId} cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#FFFDFB" stopOpacity="1" />
+                <stop offset="40%" stopColor="#D9B9FF" stopOpacity="0.88" />
+                <stop offset="100%" stopColor="#9872E8" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+            <path
+              d={underlinePathD}
+              stroke={`url(#${underlineGradId})`}
+              strokeWidth="1.65"
+              strokeLinecap="round"
+              pathLength={380}
+              style={{
+                strokeDashoffset: underlineDashOffset,
+                opacity: underlineOpacity,
+              }}
+              className="hero-signature-flourish"
+            />
+            {!shouldReduceMotion && (
+              <path
+                d={underlinePathD}
+                stroke="#FFFDFB"
+                strokeWidth="2"
+                strokeLinecap="round"
+                pathLength={380}
+                className={`hero-underline-gleam ${isHighlightSweeping ? "hero-underline-gleam--active" : ""}`}
+              />
+            )}
+            <circle
+              cx="236"
+              cy="19.5"
+              r="4.2"
+              fill={`url(#${sparkGradId})`}
+              className={`hero-underline-spark origin-[236px_19.5px] ${showSignatureSparkle ? "hero-underline-spark--visible" : ""
+                }`}
+            />
+          </svg>
+
+          {/* Luminous Elongated Four-Point Star near right end of signature */}
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            viewBox="0 0 28 28"
+            fill="none"
+            className={`pointer-events-none absolute -right-[0.14em] sm:-right-[0.2em] top-[0.34em] h-[0.24em] w-[0.24em] text-[#FFFDFB] drop-shadow-[0_0_8px_rgba(217,185,255,0.82)] z-20 hero-signature-star ${showSignatureSparkle ? "hero-signature-star--visible" : ""
+              }`}
+          >
+            <path
+              d="M14 0.8 C14.7 10.6, 17.4 13.3, 27.2 14 C17.4 14.7, 14.7 17.4, 14 27.2 C13.3 17.4, 10.6 14.7, 0.8 14 C10.6 13.3, 13.3 10.6, 14 0.8 Z"
+              fill="currentColor"
+            />
+          </svg>
         </span>
       </span>
 
@@ -355,9 +507,19 @@ export function HeroName() {
           aria-hidden="true"
           className="absolute inset-0 pointer-events-none select-none hero-glitch-echo z-10 text-[#A86BFF]/55"
         >
-          <span className="block w-fit font-medium whitespace-nowrap">ARYAN</span>
-          <span className="block w-fit mt-[0.04em] pr-[0.08em] text-[1.06em] italic font-normal tracking-[-0.02em] whitespace-nowrap text-[#22E6FF]/50">
-            KELKAR.
+          <span
+            className={`${soraDisplay.className} block w-fit font-bold tracking-[0.044em] leading-[0.88] whitespace-nowrap`}
+          >
+            ARYAN
+          </span>
+          <span className="block w-fit mt-[0.08em] sm:mt-[0.11em] -ml-[0.06em] sm:-ml-[0.08em]">
+            <span className="inline-block hero-signature-tilt">
+              <span
+                className={`${alluraSignature.className} inline-block pl-[0.12em] pr-[0.16em] pt-[0.08em] pb-[0.18em] text-[1.18em] sm:text-[1.21em] leading-[0.88] font-normal tracking-[0.022em] whitespace-nowrap text-[#22E6FF]/50`}
+              >
+                {SIGNATURE_TEXT}
+              </span>
+            </span>
           </span>
         </span>
       )}

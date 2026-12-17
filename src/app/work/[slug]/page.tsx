@@ -69,10 +69,10 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
     <div className="pt-28 pb-20">
       <article className="max-w-[1440px] xl:max-w-[1536px] mx-auto px-6 sm:px-8 lg:px-12 xl:px-16">
           {/* Top Breadcrumb & Return Link */}
-          <div className="flex items-center justify-between pb-8 border-b border-[rgba(255,255,255,0.08)] mb-10">
+          <div className="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-[rgba(255,255,255,0.08)] mb-10">
             <Link
               href="/work"
-              className="inline-flex items-center gap-2 font-code text-xs uppercase tracking-widest text-[#8387C3] hover:text-[#F0EEF4] transition-colors"
+              className="link-editorial inline-flex items-center gap-2 font-code text-xs uppercase tracking-widest text-[#A5A0DC] hover:text-[#F0EEF4] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A5A0DC] rounded"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>RETURN TO WORK ARCHIVE</span>
@@ -86,26 +86,26 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
 
           {/* Hero Header */}
           <header className="space-y-6 mb-14">
-            <span className="font-code text-xs uppercase tracking-widest text-[#8387C3]">
+            <span className="font-code text-xs uppercase tracking-widest text-[#A5A0DC]">
               [ CASE STUDY // ARCHITECTURAL SPECIFICATION ]
             </span>
 
-            <h1 className="font-editorial text-4xl sm:text-6xl lg:text-7xl font-normal text-[#F0EEF4] tracking-tight leading-[1.05]">
+            <h1 className="font-display-editorial text-4xl sm:text-6xl lg:text-7xl font-medium text-[#F0EEF4] tracking-[-0.02em] leading-[1.06]">
               {project.title}
             </h1>
 
-            <p className="font-serif italic text-xl sm:text-2xl text-[#8387C3] max-w-4xl leading-relaxed">
+            <p className="font-serif italic text-xl sm:text-2xl text-[#A5A0DC] max-w-4xl leading-relaxed">
               {project.subtitle}
             </p>
 
-            <p className="text-base sm:text-lg text-[#959BB5] leading-relaxed max-w-4xl font-light">
+            <p className="text-base sm:text-lg text-[#A5A9C0] leading-relaxed max-w-4xl font-light">
               {project.tagline}
             </p>
 
             {/* Quick Metadata Matrix */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-5 rounded-xl bg-[#171924] border border-[rgba(255,255,255,0.08)] shadow-lg">
               <div>
-                <span className="font-code text-[10px] uppercase text-[#85879B] block">
+                <span className="font-code text-[10px] uppercase text-[#9A9EB8] block">
                   Timeline
                 </span>
                 <span className="font-code text-xs text-[#F0EEF4] font-medium mt-0.5 block">
@@ -114,7 +114,7 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
               </div>
 
               <div>
-                <span className="font-code text-[10px] uppercase text-[#85879B] block">
+                <span className="font-code text-[10px] uppercase text-[#9A9EB8] block">
                   Team Scope
                 </span>
                 <span className="font-code text-xs text-[#F0EEF4] font-medium mt-0.5 block">
@@ -123,16 +123,16 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
               </div>
 
               <div>
-                <span className="font-code text-[10px] uppercase text-[#85879B] block">
+                <span className="font-code text-[10px] uppercase text-[#9A9EB8] block">
                   My Primary Role
                 </span>
-                <span className="font-code text-xs text-[#8387C3] font-medium mt-0.5 block truncate">
+                <span className="font-code text-xs text-[#A5A0DC] font-medium mt-0.5 block truncate">
                   {project.role}
                 </span>
               </div>
 
               <div>
-                <span className="font-code text-[10px] uppercase text-[#85879B] block">
+                <span className="font-code text-[10px] uppercase text-[#9A9EB8] block">
                   Status
                 </span>
                 <span className="font-code text-xs text-[#F0EEF4] font-medium mt-0.5 block">
@@ -148,9 +148,9 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 font-code text-xs uppercase tracking-wider text-[#F0EEF4] bg-[#1E2030] hover:bg-[#1E2C58] px-5 py-2.5 rounded-full border border-[rgba(160,170,210,0.18)] transition-colors"
+                  className="btn-fluid inline-flex items-center gap-2 font-code text-xs uppercase tracking-wider text-[#F0EEF4] bg-[#1E2030] hover:bg-[#262A3E] hover:border-[rgba(165,160,220,0.4)] px-5 py-2.5 rounded-full border border-[rgba(255,255,255,0.12)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A5A0DC]"
                 >
-                  <GithubIcon className="w-4 h-4 text-[#8387C3]" />
+                  <GithubIcon className="w-4 h-4 text-[#A5A0DC]" />
                   <span>VIEW REPOSITORY</span>
                 </a>
               )}
@@ -160,7 +160,7 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
                   href={project.demoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 font-code text-xs uppercase tracking-wider text-[#101116] bg-[#E7E7F0] hover:bg-[#8387C3] font-semibold px-5 py-2.5 rounded-full transition-colors"
+                  className="btn-fluid inline-flex items-center gap-2 font-code text-xs uppercase tracking-wider text-[#101116] bg-[#F0EEF4] hover:bg-[#A5A0DC] font-semibold px-5 py-2.5 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A5A0DC]"
                 >
                   <ExternalLink className="w-4 h-4" />
                   <span>OPEN DEPLOYMENT / DEMO</span>
@@ -276,14 +276,25 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
                   </div>
 
                   <div className="p-3.5 rounded-lg bg-[#111218] border border-[rgba(255,255,255,0.08)] space-y-1">
-                    <span className="font-code text-[11px] text-[#8387C3] uppercase block">
+                    <span className="font-code text-[11px] text-[#A5A0DC] uppercase block">
                       Persistence Layer
                     </span>
-                    <p className="text-xs text-[#959BB5] font-light">
+                    <p className="text-xs text-[#A5A9C0] font-light">
                       {project.caseStudy.architecture.database}
                     </p>
                   </div>
                 </div>
+
+                {project.caseStudy.architecture.infrastructure && (
+                  <div className="p-3.5 rounded-lg bg-[#111218] border border-[rgba(255,255,255,0.08)] space-y-1">
+                    <span className="font-code text-[11px] text-[#A5A0DC] uppercase block">
+                      Infrastructure &amp; Deployment
+                    </span>
+                    <p className="text-xs text-[#A5A9C0] font-light">
+                      {project.caseStudy.architecture.infrastructure}
+                    </p>
+                  </div>
+                )}
               </div>
             </section>
 
@@ -444,16 +455,16 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
             {prevProject ? (
               <Link
                 href={`/work/${prevProject.slug}`}
-                className="group flex items-center gap-3 text-left focus:outline-none"
+                className="group flex items-center gap-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A5A0DC] rounded-lg p-1.5 -m-1.5"
               >
-                <div className="p-2.5 rounded-lg bg-[#171924] border border-[rgba(255,255,255,0.08)] group-hover:border-[rgba(163,154,255,0.4)] text-[#8387C3] transition-colors">
-                  <ArrowLeft className="w-4 h-4" />
+                <div className="p-2.5 rounded-lg bg-[#171924] border border-[rgba(255,255,255,0.08)] group-hover:border-[rgba(165,160,220,0.45)] text-[#A5A0DC] transition-colors">
+                  <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
                 </div>
                 <div>
-                  <span className="font-code text-[10px] uppercase text-[#85879B] block">
+                  <span className="font-code text-[10px] uppercase text-[#9A9EB8] block">
                     PREVIOUS CASE STUDY
                   </span>
-                  <span className="font-editorial text-lg text-[#F0EEF4] group-hover:text-[#8387C3] transition-colors">
+                  <span className="font-editorial text-lg text-[#F0EEF4] group-hover:text-[#A5A0DC] transition-colors">
                     {prevProject.title}
                   </span>
                 </div>
@@ -465,18 +476,18 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
             {nextProject ? (
               <Link
                 href={`/work/${nextProject.slug}`}
-                className="group flex items-center gap-3 text-right focus:outline-none"
+                className="group flex items-center gap-3 text-right focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A5A0DC] rounded-lg p-1.5 -m-1.5"
               >
                 <div>
-                  <span className="font-code text-[10px] uppercase text-[#85879B] block">
+                  <span className="font-code text-[10px] uppercase text-[#9A9EB8] block">
                     NEXT CASE STUDY
                   </span>
-                  <span className="font-editorial text-lg text-[#F0EEF4] group-hover:text-[#8387C3] transition-colors">
+                  <span className="font-editorial text-lg text-[#F0EEF4] group-hover:text-[#A5A0DC] transition-colors">
                     {nextProject.title}
                   </span>
                 </div>
-                <div className="p-2.5 rounded-lg bg-[#171924] border border-[rgba(255,255,255,0.08)] group-hover:border-[rgba(163,154,255,0.4)] text-[#8387C3] transition-colors">
-                  <ArrowRight className="w-4 h-4" />
+                <div className="p-2.5 rounded-lg bg-[#171924] border border-[rgba(255,255,255,0.08)] group-hover:border-[rgba(165,160,220,0.45)] text-[#A5A0DC] transition-colors">
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                 </div>
               </Link>
             ) : (

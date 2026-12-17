@@ -42,6 +42,16 @@ export const SPRINGS = {
   },
 
   /**
+   * Calibrated spring for floating navigation indicator capsules and underlines.
+   */
+  navPill: {
+    type: "spring" as const,
+    stiffness: 300,
+    damping: 26,
+    mass: 0.6,
+  },
+
+  /**
    * Smooth natural spring for subtle floating elements and cursor following.
    */
   smooth: {

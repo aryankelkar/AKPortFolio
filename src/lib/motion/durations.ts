@@ -13,6 +13,9 @@ export const DURATIONS = {
   /** 200ms–350ms: Navigation indicator pill, mobile menu transitions, tab switching */
   nav: 0.28,
 
+  /** 280ms: Tactile card lift & interactive surface response */
+  cardHover: 0.28,
+
   /** 350ms–550ms: Small content reveals, tags, metadata, sub-labels */
   smallContent: 0.45,
 

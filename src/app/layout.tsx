@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Bodoni_Moda, Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
-import { CosmicBackground } from "@/components/ui/CosmicBackground";
+import { DappledLightBackground } from "@/components/ui/DappledLightBackground";
 import { EternalResetLoader } from "@/components/ui/EternalResetLoader";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -105,12 +105,12 @@ export default function RootLayout({
         suppressHydrationWarning
         className="min-h-screen bg-[#05040A] text-[#F0EEF4] font-sans antialiased selection:bg-[#252838] selection:text-[#F0EEF4] flex flex-col relative"
       >
-        {/* Eternal Reset — Cinematic Fractured Dimensional Environment */}
-        <CosmicBackground />
-        
+        {/* Architectural Dappled Light Ambient Background */}
+        <DappledLightBackground />
+
         {/* Dimensional Transition & Initialization Experience */}
         <EternalResetLoader />
-        
+
         <div className="relative z-10 flex flex-col min-h-screen">
           <WitchSealCursor />
           <Navbar />
