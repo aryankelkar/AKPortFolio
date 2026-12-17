@@ -16,7 +16,7 @@ export const activitiesData: ActivityItem[] = [
     title: "Event Head — 'ALGORYTHM'",
     organization: "Technical Council (Student Council of VIT), Vidyalankar Institute of Technology",
     role: "Event Head & Technical Lead",
-    period: "2023 - Present",
+    period: "2024 - Present",
     category: "Leadership",
     description:
       "Spearheaded flagship technical events, algorithmic problem-solving contests, and competitive coding fixtures under 'ALGORYTHM' as part of the Technical Council (Student Council of VIT).",
@@ -32,7 +32,7 @@ export const activitiesData: ActivityItem[] = [
     title: "Creatives Team Member",
     organization: "Information Technology Student Association (ITSA), VIT Mumbai",
     role: "Creatives & Visual Media Designer",
-    period: "2023 - Present",
+    period: "2024 - Present",
     category: "Technical Club",
     description:
       "Active member of the Creatives Team at ITSA, shaping the visual communication, event branding, digital collateral, and creative media for the Department of Information Technology.",

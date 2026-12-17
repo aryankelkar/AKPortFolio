@@ -50,6 +50,7 @@ export function WitchSealCursor() {
   const [isMouseDown, setIsMouseDown] = useState(false);
   const [isNavigating, setIsNavigating] = useState(false);
   const [cursorText, setCursorText] = useState("");
+  const [isDenseContent, setIsDenseContent] = useState(false);
   const [ripples, setRipples] = useState<TemporalRipple[]>([]);
   const [motionIntensity, setMotionIntensity] = useState(0);
 
@@ -188,11 +189,19 @@ export function WitchSealCursor() {
     let curHovered = false;
     let curActive = false;
     let curInputHovered = false;
+    let curDense = false;
     let curText = "";
 
     const handleMouseOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
       if (!target) return;
+
+      // Track dense interactive / reading content to automatically refine glow spread
+      const isDense = Boolean(target.closest("p, article, pre, code, ul, ol, .card-interactive, [data-dense]"));
+      if (curDense !== isDense) {
+        curDense = isDense;
+        setIsDenseContent(isDense);
+      }
 
       // 1. Form inputs, textarea, contenteditable: restore native text cursor
       const isInput = Boolean(target.closest("input, textarea, select, [contenteditable='true']"));
@@ -248,7 +257,7 @@ export function WitchSealCursor() {
       document.removeEventListener("mouseover", handleMouseOver);
       if (velocityRafRef.current) cancelAnimationFrame(velocityRafRef.current);
     };
-  }, [mouseX, mouseY, triggerRipple]);
+  }, [mouseX, mouseY, cursorTilt, triggerRipple]);
 
   if (!isVisible) return null;
 
@@ -360,23 +369,23 @@ export function WitchSealCursor() {
           scale: isInputHovered
             ? 0.35
             : isMouseDown
-            ? 0.96
-            : isActiveLink
-            ? 1.28
-            : isHovered
-            ? 1.15
-            : isNavigating
-            ? 1.12
-            : 0.35,
+              ? 0.96
+              : isActiveLink
+                ? 1.28
+                : isHovered
+                  ? 1.15
+                  : isNavigating
+                    ? 1.12
+                    : 0.35,
           opacity: isInputHovered
             ? 0
             : isActiveLink
-            ? 1
-            : isHovered
-            ? 1
-            : isNavigating
-            ? 0.88
-            : 0,
+              ? 1
+              : isHovered
+                ? 1
+                : isNavigating
+                  ? 0.88
+                  : 0,
           rotate: isNavigating ? -360 : isHovered || isActiveLink ? 35 : 0,
         }}
         transition={{
@@ -387,21 +396,19 @@ export function WitchSealCursor() {
       >
         {/* Subtle Ambient Violet-Cryo Aura */}
         <div
-          className={`absolute inset-0 rounded-full bg-[radial-gradient(circle_at_50%_50%,rgba(186,230,253,0.28)_0%,rgba(183,122,255,0.2)_40%,rgba(113,54,184,0.08)_65%,transparent_75%)] transition-opacity duration-300 ${
-            isActiveLink ? "opacity-100 scale-120" : isHovered ? "opacity-90 scale-105" : "opacity-0"
-          }`}
+          className={`absolute inset-0 rounded-full bg-[radial-gradient(circle_at_50%_50%,rgba(186,230,253,0.28)_0%,rgba(183,122,255,0.2)_40%,rgba(113,54,184,0.08)_65%,transparent_75%)] transition-opacity duration-300 ${isActiveLink ? "opacity-100 scale-120" : isHovered ? "opacity-90 scale-105" : "opacity-0"
+            }`}
         />
 
         {/* Scalable Vector Witch's Seal Geometry */}
         <svg
           viewBox="-48 -48 96 96"
-          className={`w-full h-full transition-transform duration-500 ${
-            isNavigating
+          className={`w-full h-full transition-transform duration-500 ${isNavigating
               ? "witch-seal-nav-reverse"
               : isActiveLink
-              ? "witch-seal-orbit-fast"
-              : "witch-seal-orbit"
-          }`}
+                ? "witch-seal-orbit-fast"
+                : "witch-seal-orbit"
+            }`}
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
@@ -703,8 +710,8 @@ export function WitchSealCursor() {
           transformOrigin: "0px 0px",
         }}
         animate={{
-          scale: isInputHovered || isHovered || isActiveLink ? 0 : isMouseDown ? 0.94 : 1,
-          opacity: isInputHovered || isHovered || isActiveLink ? 0 : 1,
+          scale: isInputHovered || isHovered || isActiveLink ? 0 : isDenseContent ? 0.6 : isMouseDown ? 0.94 : 1,
+          opacity: isInputHovered || isHovered || isActiveLink ? 0 : isDenseContent ? 0.28 : 1,
         }}
         transition={{
           duration: 0.22,
@@ -759,16 +766,22 @@ export function WitchSealCursor() {
               <feDropShadow dx="0" dy="0" stdDeviation="0.8" floodColor="#BAE6FD" floodOpacity="0.8" />
               {/* Radiant Lavender Inner Glow */}
               <feDropShadow dx="0" dy="0" stdDeviation="2.5" floodColor="#D9B8FF" floodOpacity="0.85" />
-              {/* Vibrant Magical Violet Aura */}
+              {/* Vibrant Magical Violet Aura (Refined over dense interactive content to preserve typography contrast) */}
               <feDropShadow
                 dx="0"
                 dy="0"
-                stdDeviation={motionIntensity > 0.3 ? "6.0" : "4.5"}
+                stdDeviation={isDenseContent ? "2.2" : motionIntensity > 0.3 ? "5.5" : "4.0"}
                 floodColor="#B77AFF"
-                floodOpacity={motionIntensity > 0.3 ? "0.9" : "0.75"}
+                floodOpacity={isDenseContent ? "0.35" : motionIntensity > 0.3 ? "0.85" : "0.7"}
               />
               {/* Deep Atmospheric Midnight Purple Halo */}
-              <feDropShadow dx="0" dy="0" stdDeviation="8.5" floodColor="#7136B8" floodOpacity="0.45" />
+              <feDropShadow
+                dx="0"
+                dy="0"
+                stdDeviation={isDenseContent ? "3.5" : "7.5"}
+                floodColor="#7136B8"
+                floodOpacity={isDenseContent ? "0.15" : "0.4"}
+              />
             </filter>
           </defs>
 

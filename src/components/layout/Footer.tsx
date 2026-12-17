@@ -12,7 +12,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-[rgba(255,255,255,0.08)] bg-[#0B0C10] text-[#959BB5] pt-16 pb-12 mt-auto relative z-10">
+    <footer className="border-t border-[rgba(255,255,255,0.08)] bg-[#0B0C10] text-[#A5A9C0] pt-16 pb-12 mt-auto relative z-10">
       <div className="max-w-[1536px] 2xl:max-w-[1720px] mx-auto px-6 sm:px-8 lg:px-12 xl:px-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-[rgba(255,255,255,0.06)]">
           {/* Identity column */}
@@ -24,10 +24,10 @@ export function Footer() {
               <span className="w-1.5 h-1.5 rounded-full bg-[#8387C3]" />
               <span className="font-code text-xs text-[#8387C3]">2026 ARCHIVE</span>
             </div>
-            <p className="text-sm leading-relaxed text-[#959BB5] max-w-md font-light">
-              Third Year Information Technology student at Vidyalankar Institute of
-              Technology (VIT), Mumbai, focused on software engineering, applied
-              machine learning, and human-centered systems.
+            <p className="text-sm leading-relaxed text-[#A5A9C0] max-w-md font-light">
+              Information Technology undergraduate at Vidyalankar Institute of
+              Technology (VIT), Mumbai, focused on distributed systems, applied
+              machine learning, and human-centered platforms.
             </p>
             <div className="flex items-center gap-2 pt-2">
               <span className="relative flex h-2 w-2">

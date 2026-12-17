@@ -6,6 +6,7 @@ import { Users, HeartHandshake, Compass, Award } from "lucide-react";
 import { activitiesData } from "@/data/activities";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Badge } from "@/components/ui/Badge";
+import { EASINGS, DURATIONS, VIEWPORT_CONFIG } from "@/lib/motion";
 
 interface ActivitiesSectionProps {
   showHeader?: boolean;
@@ -28,12 +29,12 @@ export function ActivitiesSection({ showHeader = true }: ActivitiesSectionProps)
   };
 
   return (
-    <section id="activities" className="py-12 lg:py-16 bg-transparent relative">
+    <section id="activities" className="py-20 lg:py-28 bg-[#0E1017]/92 backdrop-blur-[2px] border-t border-[rgba(255,255,255,0.06)] relative">
       <div className="max-w-[1536px] 2xl:max-w-[1720px] mx-auto px-6 sm:px-8 lg:px-12 xl:px-16 relative z-10">
         {showHeader && (
           <SectionHeading
-            number="[ 05 ]"
-            tag="EXTRACURRICULARS"
+            number="[ 07 ]"
+            tag="EXTRACURRICULAR LEADERSHIP // FIELD ENGAGEMENT"
             title="Beyond the classroom."
             description="Documenting student collaboration, peer mentorship, tech symposium logistics, and community outreach beyond code repositories."
           />
@@ -45,11 +46,11 @@ export function ActivitiesSection({ showHeader = true }: ActivitiesSectionProps)
               key={activity.id}
               initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
+              viewport={VIEWPORT_CONFIG}
               transition={{
-                duration: 0.42,
+                duration: DURATIONS.smallContent,
                 delay: Math.min(idx * 0.08, 0.24),
-                ease: [0.22, 1, 0.36, 1],
+                ease: EASINGS.softCinematic,
               }}
               className="rounded-xl bg-[#171924] border border-[rgba(255,255,255,0.08)] card-interactive p-7 flex flex-col justify-between shadow-xl group"
             >
@@ -61,7 +62,7 @@ export function ActivitiesSection({ showHeader = true }: ActivitiesSectionProps)
                     </div>
                     <Badge variant="status">{activity.category}</Badge>
                   </div>
-                  <span className="font-code text-xs text-[#8A8CAC]">
+                  <span className="font-code text-xs text-[#9A9EB8]">
                     {activity.period}
                   </span>
                 </div>
@@ -74,22 +75,22 @@ export function ActivitiesSection({ showHeader = true }: ActivitiesSectionProps)
                     <span className="text-sm font-medium text-[#8387C3]">
                       {activity.role}
                     </span>
-                    <span className="text-xs text-[#8A8CAC]">•</span>
-                    <span className="text-xs text-[#959BB5]">
+                    <span className="text-xs text-[#9A9EB8]">•</span>
+                    <span className="text-xs text-[#A5A9C0]">
                       {activity.organization}
                     </span>
                   </div>
                 </div>
 
-                <p className="text-sm text-[#959BB5] leading-relaxed font-light">
+                <p className="text-sm text-[#A5A9C0] leading-relaxed font-light">
                   {activity.description}
                 </p>
 
                 <div className="pt-2 border-t border-[rgba(255,255,255,0.08)]">
-                  <span className="font-code text-[11px] text-[#8387C3] uppercase tracking-wider block mb-2">
+                  <span className="font-code text-[11px] text-[#8387C3] uppercase tracking-wider block mb-2 font-semibold">
                     Direct Contributions:
                   </span>
-                  <ul className="space-y-1.5 text-xs text-[#959BB5] font-light">
+                  <ul className="space-y-1.5 text-xs text-[#A5A9C0] font-light">
                     {activity.contributions.map((contribution, i) => (
                       <li key={i} className="flex items-start gap-2">
                         <span className="text-[#8387C3] shrink-0">•</span>
@@ -101,9 +102,11 @@ export function ActivitiesSection({ showHeader = true }: ActivitiesSectionProps)
               </div>
 
               {activity.impactOutcome && (
-                <div className="mt-6 pt-4 border-t border-[rgba(255,255,255,0.08)] bg-[#111218] -mx-7 -mb-7 px-7 py-3 rounded-b-xl flex items-center justify-between text-xs font-code">
-                  <span className="text-[#8387C3] uppercase font-semibold">OUTCOME:</span>
-                  <span className="text-[#F0EEF4] font-light truncate max-w-[280px]">
+                <div className="mt-6 pt-4 border-t border-[rgba(255,255,255,0.08)] bg-[#111218] -mx-7 -mb-7 px-7 py-3.5 rounded-b-xl flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-3 text-xs font-code">
+                  <span className="text-[#8387C3] uppercase font-semibold shrink-0 tracking-wider">
+                    OUTCOME:
+                  </span>
+                  <span className="text-[#F0EEF4] font-light leading-relaxed">
                     {activity.impactOutcome}
                   </span>
                 </div>

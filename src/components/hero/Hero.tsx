@@ -4,9 +4,10 @@ import React, { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
-import { ArrowDownRight, ArrowUpRight, CornerDownRight } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, CornerDownRight, Activity } from "lucide-react";
 import { profileData } from "@/data/profile";
 import { HeroName } from "@/components/hero/HeroName";
+import { CINEMATIC_EASING, TIMING } from "@/lib/motion";
 
 export function Hero() {
   const containerRef = useRef<HTMLElement>(null);
@@ -33,12 +34,12 @@ export function Hero() {
       </div>
 
       <div className="max-w-[1536px] 2xl:max-w-[1720px] mx-auto px-6 sm:px-8 lg:px-12 xl:px-16 w-full relative z-10 my-auto">
-        {/* 1. Top Technical Metadata Bar */}
+        {/* 1. Top Technical Metadata Bar (Archival Telemetry) */}
         <motion.div
-          initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: -6 }}
+          initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: -12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-wrap items-center justify-between gap-4 pb-4 mb-6 sm:mb-8 border-b border-[rgba(255,255,255,0.08)] text-[11px] font-code text-[#8A8CAC]"
+          transition={{ duration: 0.55, delay: 0.05, ease: CINEMATIC_EASING }}
+          className="flex flex-wrap items-center justify-between gap-4 pb-4 mb-6 sm:mb-8 border-b border-[rgba(255,255,255,0.08)] text-[11px] font-code text-[#9A9EB8]"
         >
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#8387C3] animate-pulse" />
@@ -47,26 +48,41 @@ export function Hero() {
             </span>
           </div>
 
-          <div className="hidden sm:flex items-center gap-4 text-[#8A8CAC]">
-            <span className="text-[#959BB5]">SYSTEM ARCHIVE // 2026</span>
+          <div className="hidden sm:flex items-center gap-4 text-[#9A9EB8]">
+            <span className="flex items-center gap-1.5 text-[#A5A9C0]">
+              <Activity className="w-3.5 h-3.5 text-emerald-400" />
+              <span>ACTIVE CORRIDOR: MUMBAI [INFT]</span>
+            </span>
             <span className="text-[rgba(255,255,255,0.2)]">|</span>
-            <span className="text-[#8387C3]">INDEX REF: AK-SYS-01</span>
+            <div className="flex items-center gap-3">
+              <a href="#work" className="hover:text-[#8387C3] transition-colors focus:outline-none focus-visible:underline">
+                [OBSERVATORY]
+              </a>
+              <a href="#laboratory" className="hover:text-[#8387C3] transition-colors focus:outline-none focus-visible:underline">
+                [DECISION LAB]
+              </a>
+              <a href="#about" className="hover:text-[#8387C3] transition-colors focus:outline-none focus-visible:underline">
+                [FIELD JOURNAL]
+              </a>
+            </div>
           </div>
         </motion.div>
 
         {/* Main Grid: Left Typography & Right Photographic Composition */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-center">
-          {/* Left Column: Expressive Editorial Typography */}
-          <div className="lg:col-span-6 xl:col-span-6 space-y-6 sm:space-y-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-14 items-center">
+          {/* Left Column: Expressive Editorial Typography (Expanded Prominence) */}
+          <div className="lg:col-span-7 xl:col-span-7 space-y-6 sm:space-y-8">
             {/* 2. Signature Cinematic Editorial Headline */}
-            <HeroName />
+            <div className="pb-4 sm:pb-6 lg:pb-10">
+              <HeroName />
+            </div>
 
             {/* 3. Supporting Statement */}
             <motion.p
-              initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+              initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="font-serif italic text-lg sm:text-xl md:text-2xl text-[#959BB5] max-w-2xl xl:max-w-3xl leading-relaxed"
+              transition={{ duration: 0.65, delay: 0.28, ease: CINEMATIC_EASING }}
+              className="font-serif italic text-lg sm:text-xl md:text-2xl text-[#A5A9C0] max-w-2xl xl:max-w-3xl leading-relaxed"
             >
               &ldquo;{profileData.headline}&rdquo;
             </motion.p>
@@ -76,9 +92,9 @@ export function Hero() {
               {profileData.disciplines.map((d, idx) => (
                 <motion.div
                   key={d.name}
-                  initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
+                  initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.36, delay: 0.32 + idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.5, delay: 0.42 + idx * 0.08, ease: CINEMATIC_EASING }}
                   className="group flex flex-col sm:flex-row sm:items-baseline justify-between py-2 border-b border-[rgba(255,255,255,0.06)] hover:border-[rgba(131,135,195,0.4)] transition-colors"
                 >
                   <div className="flex items-center gap-2.5">
@@ -89,7 +105,7 @@ export function Hero() {
                       {d.name}
                     </span>
                   </div>
-                  <span className="text-xs text-[#959BB5] font-light mt-1 sm:mt-0 sm:text-right sm:max-w-[340px]">
+                  <span className="text-xs text-[#A5A9C0] font-light mt-1 sm:mt-0 sm:text-right sm:max-w-[340px]">
                     {d.description}
                   </span>
                 </motion.div>
@@ -98,9 +114,9 @@ export function Hero() {
 
             {/* 5. Actions */}
             <motion.div
-              initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+              initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.48, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.55, delay: 0.68, ease: CINEMATIC_EASING }}
               className="flex flex-wrap items-center gap-5 pt-3"
             >
               <Link
@@ -121,11 +137,11 @@ export function Hero() {
             </motion.div>
           </div>
 
-          {/* 6. Right Column: THE PHOTOGRAPHIC HERO COMPOSITION (Expanded Grand Diptych) */}
-          <div className="lg:col-span-6 xl:col-span-6 relative flex justify-center lg:justify-end">
-            {/* Composition Framing Container: Generous bounds allowing the portrait to command the hero */}
-            <div className="relative pt-2 pb-10 pl-6 sm:pl-10 pr-2 w-full max-w-[460px] sm:max-w-[500px] md:max-w-[560px] lg:max-w-[600px] xl:max-w-[650px] 2xl:max-w-[680px]">
-              
+          {/* 6. Right Column: THE PHOTOGRAPHIC HERO COMPOSITION (Preserved Grand Diptych) */}
+          <div className="lg:col-span-5 xl:col-span-5 relative flex justify-center lg:justify-end">
+            {/* Composition Framing Container */}
+            <div className="relative pt-2 pb-10 pl-4 sm:pl-6 pr-2 w-full max-w-[420px] sm:max-w-[460px] md:max-w-[500px] lg:max-w-[520px] xl:max-w-[560px]">
+
               {/* PRIMARY PORTRAIT FRAME */}
               <motion.div
                 style={{ y: photoY }}
@@ -135,24 +151,24 @@ export function Hero() {
                   initial={
                     shouldReduceMotion
                       ? { opacity: 1, y: 0, scale: 1 }
-                      : { opacity: 0, y: 20, scale: 1.045 }
+                      : { opacity: 0, y: 24, scale: 1.04 }
                   }
                   animate={{ opacity: 1, y: 0, scale: 1 }}
-                  transition={{ duration: 1.15, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: TIMING.imageReveal, delay: 0.18, ease: CINEMATIC_EASING }}
                   className="relative rounded-2xl overflow-hidden bg-[#151720] border border-[rgba(255,255,255,0.12)] hover:border-[#8387C3]/40 shadow-[0_25px_60px_rgba(0,0,0,0.85)] hover:shadow-[0_30px_70px_rgba(0,0,0,0.92),0_0_35px_rgba(131,135,195,0.18)] aspect-[3/4] group transition-all duration-700"
                 >
                   {/* Elegant upward image reveal mask curtain */}
                   <motion.div
                     initial={shouldReduceMotion ? { scaleY: 0 } : { scaleY: 1 }}
                     animate={{ scaleY: 0 }}
-                    transition={{ duration: 1.05, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ duration: 1.05, delay: 0.22, ease: CINEMATIC_EASING }}
                     className="absolute inset-0 bg-[#101116] origin-top pointer-events-none z-30"
                   />
 
                   {/* Top-Edge Specular Rim Highlight */}
                   <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[rgba(255,255,255,0.3)] to-transparent pointer-events-none z-20" />
 
-                  {/* Cinematic Breathing Image Layer */}
+                  {/* Cinematic Image Layer */}
                   <div className={`relative w-full h-full ${shouldReduceMotion ? "" : "portrait-cinematic-breath"}`}>
                     <Image
                       src={profileData.photos.heroPortrait.src}
@@ -160,7 +176,7 @@ export function Hero() {
                       fill
                       priority
                       decoding="async"
-                      quality={95}
+                      quality={82}
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 70vw, 750px"
                       className="object-cover object-top filter grayscale contrast-105 group-hover:grayscale-0 hover:grayscale-0 group-hover:contrast-100 group-hover:brightness-105 group-hover:scale-[1.02] transition-all duration-700 ease-out"
                     />
@@ -190,13 +206,12 @@ export function Hero() {
                     : { opacity: 0, y: 22, rotate: -5.5, scale: 0.95 }
                 }
                 animate={{ opacity: 1, y: 0, rotate: -3, scale: 1 }}
-                transition={{ duration: 0.95, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.95, delay: 0.45, ease: CINEMATIC_EASING }}
                 className="absolute -bottom-5 -left-3 sm:-bottom-7 sm:-left-7 md:-left-8 w-40 sm:w-52 md:w-56 lg:w-60 xl:w-64 aspect-[4/5] z-20 group"
               >
                 <div
-                  className={`relative w-full h-full rounded-xl overflow-hidden bg-[#151720] border-2 border-[#8387C3]/80 group-hover:border-[#A5A9E6] shadow-[0_20px_50px_rgba(0,0,0,0.95)] group-hover:shadow-[0_25px_60px_rgba(0,0,0,0.95),0_0_30px_rgba(131,135,195,0.30)] group-hover:rotate-0 group-hover:scale-[1.025] transition-all duration-500 ease-out ${
-                    shouldReduceMotion ? "" : "floating-photo-drift"
-                  }`}
+                  className={`relative w-full h-full rounded-xl overflow-hidden bg-[#151720] border-2 border-[#8387C3]/80 group-hover:border-[#A5A9E6] shadow-[0_20px_50px_rgba(0,0,0,0.95)] group-hover:shadow-[0_25px_60px_rgba(0,0,0,0.95),0_0_30px_rgba(131,135,195,0.30)] group-hover:rotate-0 group-hover:scale-[1.025] transition-all duration-500 ease-out ${shouldReduceMotion ? "" : "floating-photo-drift"
+                    }`}
                 >
                   {/* Top-Edge Lavender Rim Highlight */}
                   <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#8387C3]/60 to-transparent pointer-events-none z-10" />
@@ -208,7 +223,7 @@ export function Hero() {
                     priority
                     loading="eager"
                     decoding="async"
-                    quality={95}
+                    quality={80}
                     sizes="(max-width: 640px) 200px, 300px"
                     className="object-cover object-center filter grayscale contrast-110 group-hover:grayscale-0 hover:grayscale-0 group-hover:contrast-105 group-hover:brightness-105 group-hover:scale-[1.02] transition-all duration-700 ease-out"
                   />

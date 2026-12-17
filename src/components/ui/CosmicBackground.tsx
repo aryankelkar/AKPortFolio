@@ -32,13 +32,25 @@ export function CosmicBackground() {
 
   useEffect(() => {
     const video = videoRef.current;
-    if (video) {
-      video.muted = true;
-      if (shouldReduceMotion) {
-        video.pause();
-      } else {
-        video.play().catch(() => {});
-      }
+    if (!video || shouldReduceMotion) return;
+
+    // Only stream video on desktop devices (>=1024px) to preserve mobile data and bandwidth
+    const isDesktop = typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches;
+    if (!isDesktop) return;
+
+    video.muted = true;
+
+    const startVideo = () => {
+      if (!video) return;
+      video.load();
+      video.play().catch(() => {});
+    };
+
+    // Defer video download until after browser is completely idle
+    if (typeof window !== "undefined" && "requestIdleCallback" in window) {
+      (window as unknown as { requestIdleCallback: (cb: () => void) => void }).requestIdleCallback(startVideo);
+    } else {
+      setTimeout(startVideo, 1200);
     }
 
     const handleVisibility = () => {
@@ -137,7 +149,8 @@ export function CosmicBackground() {
           alt="Moonlit Lavender Valley with Shattered Skies — Return by Death Meadow"
           fill
           priority
-          unoptimized
+          quality={80}
+          sizes="100vw"
           className="object-cover object-[65%_25%] md:object-[center_20%] lg:object-[center_15%] opacity-90 brightness-[0.96] contrast-[1.04]"
         />
       </div>
@@ -148,11 +161,11 @@ export function CosmicBackground() {
       {/* 2A. Subtle Atmospheric Live Nebula / Cloud Drift (Screen Blend) */}
       <video
         ref={videoRef}
-        autoPlay={!shouldReduceMotion}
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="none"
+        poster="/videos/eternal-reset-poster.jpg"
         className="absolute inset-0 w-full h-full object-cover object-[75%_center] opacity-20 mix-blend-screen select-none pointer-events-none"
         style={{
           transform: "translateZ(0)",

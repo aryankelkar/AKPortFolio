@@ -71,9 +71,8 @@ export function EternalResetLoader() {
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#05040A] text-[#F0EEF4] transition-opacity duration-400 ease-out pointer-events-none select-none ${
-        isFading ? "opacity-0" : "opacity-100"
-      }`}
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#05040A] text-[#F0EEF4] transition-opacity duration-400 ease-out pointer-events-none select-none ${isFading ? "opacity-0" : "opacity-100"
+        }`}
       aria-hidden="true"
     >
       {/* Background Return by Death Realm Ambient Backdrop */}

@@ -1,0 +1,426 @@
+<USER_REQUEST>
+# BOTANICAL HERO — ARTWORK QUALITY AND VISUAL CONSISTENCY REFINEMENT
+
+Project: `C:\project\AKPorfolio`
+
+Inspect the latest implementation and the supplied screenshot.
+
+The current implementation has improved flower proportions, but the botanical artwork still looks somewhat artificial and inconsistent.
+
+Your task is to improve the actual visual quality of the botanical composition.
+
+This is a refinement task, NOT a redesign.
+
+Preserve the existing:
+
+* Two-line ARYAN / KELKAR. typography.
+* Typography size, font, and color treatment.
+* Dark purple cinematic landscape.
+* Hero layout.
+* Portrait.
+* Navigation.
+* Overall flower positions.
+* Existing portfolio functionality.
+
+Do not undo the improved flower proportions.
+
+The objective is to make the botanical artwork look like a professionally illustrated, coherent floral arrangement.
+
+---
+
+# 1. STEM TEXTURE AND REALISM
+
+The current stems look like thin, flat, dark-green vector lines.
+
+Replace this appearance with more convincing botanical stems.
+
+### Stem characteristics
+
+Stems should have:
+
+* Subtle natural thickness variation.
+* Slightly irregular organic curvature.
+* Olive-green and muted golden-green tonal variation.
+* A soft central highlight.
+* A darker shaded edge.
+* Natural tapering near the tips.
+* Smooth transitions into branches.
+
+Avoid perfectly uniform strokes.
+
+### SVG implementation
+
+Use layered SVG paths where appropriate.
+
+A recommended construction:
+
+Layer 1: Subtle dark olive base stroke.
+
+Layer 2: Slightly thinner natural green central stroke.
+
+Layer 3: Very subtle highlight along selected sections.
+
+Use controlled gradients rather than flat solid colors.
+
+Suggested tonal palette:
+
+* Deep olive: `#303C25`
+* Forest green: `#465638`
+* Muted botanical green: `#667A4B`
+* Soft highlight: `#9AA875`
+
+These are starting values, not mandatory colors.
+
+Do not make stems bright yellow or neon green.
+
+### Stem geometry
+
+The current horizontal-looking branches need refinement.
+
+Use natural Bézier curves.
+
+The branches should:
+
+* Follow graceful organic trajectories.
+* Curve gently around the typography.
+* Connect naturally to the flowers.
+* Have believable branching points.
+* Avoid unnecessary loops.
+* Avoid crossing large portions of important letters.
+
+Do not make the stems form a border around the name.
+
+Avoid perfect symmetry.
+
+Use subtle asymmetry to make the arrangement feel alive.
+
+IMPORTANT: Every flower must have a visually believable connection to its stem.
+
+Do not allow stems to terminate randomly near flowers.
+
+---
+
+# 2. LEAF QUALITY
+
+The existing leaves look like simple flat shapes.
+
+Improve their construction.
+
+Each leaf should have:
+
+* A natural elongated silhouette.
+* A gently curved central axis.
+* A subtle midrib.
+* Fine secondary vein details where visible.
+* A darker underside.
+* A soft upper-surface highlight.
+* A naturally tapered tip.
+
+Use carefully designed SVG paths.
+
+Create slight differences in leaf size, orientation and curvature.
+
+Do not duplicate one leaf shape everywhere.
+
+### Leaf positioning
+
+Leaves should emerge from actual stem attachment points.
+
+Their orientations should follow the direction of growth.
+
+Some leaves may overlap stems naturally.
+
+Avoid leaves floating independently.
+
+Keep leaves visually restrained so the typography remains dominant.
+
+---
+
+# 3. PETAL DETAIL AND FLOWER REALISM
+
+The flowers must look like detailed botanical artwork, not generic flower icons.
+
+Inspect the original flower assets:
+
+* `flower_top_purple_tight.png`
+* `flower_red_tight.png`
+* `flower_blue_tight.png`
+* `flower_lower_purple_tight.png`
+
+Determine whether their visual quality is limited by:
+
+* Source resolution.
+* Transparent padding.
+* Compression.
+* Poorly defined petal edges.
+* Incorrect scaling.
+* Inconsistent lighting.
+* Asset clipping.
+
+Do not attempt to fix low-quality source artwork using excessive CSS filters.
+
+If the source images are inadequate, prepare or replace the affected artwork with higher-quality transparent assets.
+
+Preserve the current flower positions and proportions.
+
+## Purple lilies
+
+Improve:
+
+* Petal curvature.
+* Individual petal separation.
+* Inner petal gradients.
+* Subtle translucent edges.
+* Natural light and shadow.
+* Central stamen detail.
+
+Use layered violet, lavender and pale-pink tones.
+
+Avoid excessive white highlights.
+
+## Red spider lily
+
+Improve:
+
+* Individual filament definition.
+* Fine curved red tendrils.
+* Natural variation in filament length.
+* Small rounded tips.
+* Layered red and crimson tones.
+* A detailed central structure.
+
+The filaments should feel delicate rather than like rigid wires.
+
+## Blue spider lily
+
+Improve:
+
+* Individual curved filaments.
+* Separation between petals.
+* Rich blue tonal variation.
+* Cyan-blue highlights.
+* Darker central structure.
+* Fine glowing tips.
+
+The blue flower must have comparable visual detail to the red and purple flowers.
+
+Do not let it look like a flat blue silhouette.
+
+---
+
+# 4. IMPROVE PETAL SHAPE AND TEXTURE
+
+Petals should have a dimensional appearance.
+
+Use:
+
+* Smooth gradients.
+* Subtle central veins.
+* Delicate highlights.
+* Soft shadows.
+* Naturally curved edges.
+* Slightly different petal orientations.
+
+Avoid:
+
+* Thick cartoon outlines.
+* Perfectly identical petals.
+* Excessive glow.
+* Plastic-looking surfaces.
+* Overly saturated colors.
+* Artificial geometric symmetry.
+
+Where practical, create detailed SVG petal artwork or use individually prepared transparent assets.
+
+Do not approximate detailed petals using simple ellipses.
+
+Maintain the original flower species' recognizable characteristics.
+
+---
+
+# 5. FLOWER-TO-STEM CONNECTIONS
+
+The current artwork sometimes looks like separate flowers placed on top of unrelated stems.
+
+Correct this.
+
+Each flower needs a convincing attachment structure.
+
+Show:
+
+* A natural connection between the stem and flower base.
+* Subtle calyx or supporting structures where appropriate.
+* Filaments emerging from the correct central area.
+* Branching that leads naturally into the flower.
+
+The connection should remain visually convincing at normal desktop viewing size.
+
+Do not hide incorrect attachment points with glow or blur.
+
+---
+
+# 6. VISUAL CONSISTENCY ACROSS ALL FOUR FLOWERS
+
+All four flowers should appear to belong to the same illustrated world.
+
+Establish consistent:
+
+* Rendering detail.
+* Lighting direction.
+* Sharpness.
+* Material quality.
+* Edge treatment.
+* Overall visual finish.
+
+However, preserve the distinctive appearance of each flower species.
+
+Do not make every flower identical.
+
+The red spider lily, blue spider lily and purple lilies must retain their individual botanical characteristics.
+
+---
+
+# 7. CORRECT TYPOGRAPHY INTERACTION
+
+The typography must remain the dominant focal point.
+
+Inspect every stem crossing the letters.
+
+Correct awkward intersections.
+
+Use three deliberate visual layers:
+
+1. Rear stems and branches.
+2. Typography.
+3. Selected foreground leaves and botanical details.
+
+Do not place large stems directly across important letterforms.
+
+Where a stem passes behind a letter, ensure it is genuinely behind the text.
+
+Where a leaf passes in front, keep the overlap small and intentional.
+
+Avoid the appearance of green lines drawn through the words.
+
+Preserve the readability of ARYAN KELKAR.
+
+---
+
+# 8. ANIMATION QUALITY
+
+Preserve the existing GSAP architecture where possible.
+
+Improve the animation to match the enhanced artwork.
+
+Stems:
+
+* Draw progressively along their paths.
+* Reveal their shading consistently.
+* Do not grow as rigid straight lines.
+
+Leaves:
+
+* Emerge from their attachment points.
+* Open gradually.
+* Settle with restrained natural motion.
+
+Flowers:
+
+* Use individual petal animation only when the source assets support it.
+* Preserve the original petal geometry.
+* Avoid stretching.
+* Avoid abrupt scaling.
+* Avoid fragmented rendering.
+
+The final flowers must remain completely visible.
+
+Do not introduce excessive continuous movement after the bloom sequence.
+
+---
+
+# 9. VISUAL QUALITY CONTROL
+
+Use the actual running website.
+
+Capture screenshots at:
+
+* 1440 × 900.
+* 1920 × 1080.
+
+Inspect the result closely.
+
+Verify:
+
+1. Stems have convincing texture and thickness.
+2. Branching points look natural.
+3. Leaves have dimensional detail.
+4. Petals have refined shapes and shading.
+5. All four flowers have consistent illustration quality.
+6. Flowers connect naturally to their stems.
+7. No stems awkwardly cut through important typography.
+8. No assets are stretched or clipped.
+9. The final composition preserves the intended proportions.
+10. No performance regression has been introduced.
+
+Compare the new screenshots with the supplied screenshot.
+
+Fix actual visual defects rather than adding decorative effects.
+
+---
+
+# STRICT DESIGN CONSTRAINTS
+
+Do not:
+
+* Increase flower sizes.
+* Change the typography.
+* Change the background.
+* Move the portrait.
+* Add extra flowers.
+* Add random branches.
+* Add a floral border.
+* Make stems excessively thick.
+* Use bright neon-green stems.
+* Use crude CSS-generated flowers.
+* Add excessive particle effects.
+* Replace the complete hero.
+* Disturb other portfolio sections.
+
+Preserve the existing visual identity.
+
+# FINAL OBJECTIVE
+
+The final botanical composition should look like a professionally illustrated arrangement of real flowers intertwined with elegant typography.
+
+The stems should feel organic.
+
+The leaves should have natural detail.
+
+The petals should have dimensional texture and graceful curvature.
+
+The four flowers should feel like parts of one coherent botanical artwork.
+
+The overall result should be delicate, sophisticated, cinematic and visually consistent.
+
+Implement the changes, run the website, inspect screenshots, and iterate until the result meets these requirements.
+
+Do not commit, push, or deploy.
+
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-03T16:03:51+05:30.
+
+The user's current state is as follows:
+Active Document: c:\project\AKPorfolio\scratch\test_entanglement.js (LANGUAGE_UNSPECIFIED)
+Cursor is on line: 1
+Other open documents:
+- c:\project\AKPorfolio\src\components\hero\BotanicalBloom.tsx (LANGUAGE_UNSPECIFIED)
+- c:\project\AKPorfolio\src\components\hero\HeroName.tsx (LANGUAGE_UNSPECIFIED)
+- c:\project\AKPorfolio\src\app\globals.css (LANGUAGE_UNSPECIFIED)
+- c:\project\AKPorfolio\src\app\not-found.tsx (LANGUAGE_UNSPECIFIED)
+- c:\project\AKPorfolio\src\components\hero\Hero.tsx (LANGUAGE_UNSPECIFIED)
+
+The user has uploaded 1 image(s):
+- C:/Users/aryan/.gemini/antigravity/brain/e7ebe58f-d59b-459f-9461-6a84e169d0de/.user_uploaded/media_1793702030891_1b1eccd0.jpg
+You can embed this image in an artifact if you need the USER to review it.
+</ADDITIONAL_METADATA>

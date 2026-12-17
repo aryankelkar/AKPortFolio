@@ -19,29 +19,42 @@
   --surface-inset: #111218;
 
   --ube: #8387C3;
-  --cool-grey: #8A8CAC;
-  --cadet-grey: #959BB5;
+  --lavender-display: #A5A0DC;
+  --lavender-bright: #BAB5EB;
+  --cyan-restrained: #7CE8FF;
+  --cool-grey: #9A9EB8;
+  --cadet-grey: #A5A9C0;
   --lavender-white: #F0EEF4;
 
+  /* Observatory Surface & Structural Hairlines */
+  --observatory-canvas: #05040A;
+  --observatory-surface: #151720;
+  --observatory-elevated: #171924;
+  --observatory-hairline: rgba(255, 255, 255, 0.08);
+  --observatory-hairline-accent: rgba(165, 160, 220, 0.36);
+
   /* Semantic Variables */
-  --background-primary: #101116;     /* Deep Graphite-Black */
-  --background-secondary: #151720;   /* Subtle Charcoal Section Contrast */
-  --background-tertiary: #171924;    /* Elevated Surfaces / Cards */
+  --background-primary: #101116;
+  /* Deep Graphite-Black */
+  --background-secondary: #151720;
+  /* Subtle Charcoal Section Contrast */
+  --background-tertiary: #171924;
+  /* Elevated Surfaces / Cards */
 
   --surface-primary: #171924;
   --surface-card: #151720;
 
-  --border-subtle: rgba(255, 255, 255, 0.07);
-  --border-medium: rgba(255, 255, 255, 0.12);
-  --border-accent: rgba(131, 135, 195, 0.35);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-medium: rgba(255, 255, 255, 0.14);
+  --border-accent: rgba(131, 135, 195, 0.40);
 
   --accent-lavender: #8387C3;
-  --accent-lavender-muted: #8A8CAC;
+  --accent-lavender-muted: #9A9EB8;
   --accent-ube: #8387C3;
 
   --text-primary: #F0EEF4;
-  --text-secondary: #959BB5;
-  --text-muted: #8A8CAC;
+  --text-secondary: #A5A9C0;
+  --text-muted: #9A9EB8;
 
   /* Backward compatibility aliases */
   --midnight-navy: var(--background-primary);
@@ -61,6 +74,7 @@
   /* Fluid Motion Design Tokens */
   --motion-fast: 160ms;
   --motion-standard: 240ms;
+  --motion-card-hover: 280ms;
   --motion-reveal: 420ms;
 
   --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
@@ -77,8 +91,11 @@
   --color-surface-inset: #111218;
 
   --color-ube: #8387C3;
-  --color-cool-grey: #8A8CAC;
-  --color-cadet-grey: #959BB5;
+  --color-lavender-display: #A5A0DC;
+  --color-lavender-bright: #BAB5EB;
+  --color-cyan-restrained: #7CE8FF;
+  --color-cool-grey: #9A9EB8;
+  --color-cadet-grey: #A5A9C0;
   --color-lavender-white: #F0EEF4;
 
   --color-background-primary: #101116;
@@ -91,10 +108,10 @@
   --color-deep-blue: #171924;
   --color-muted-blue: #252838;
   --color-accent-lavender: #8387C3;
-  --color-accent-lavender-muted: #8A8CAC;
+  --color-accent-lavender-muted: #9A9EB8;
   --color-primary-lavender: #8387C3;
-  --color-soft-lavender: #8A8CAC;
-  --color-muted-blue-gray: #959BB5;
+  --color-soft-lavender: #9A9EB8;
+  --color-muted-blue-gray: #A5A9C0;
   --color-warm-off-white: #F0EEF4;
 
   --color-background: var(--background);
@@ -102,6 +119,7 @@
   --color-surface: var(--surface);
 
   --font-serif: var(--font-serif), "Cormorant Garamond", Georgia, serif;
+  --font-editorial: var(--font-editorial), "Bodoni Moda", var(--font-serif), Georgia, serif;
   --font-sans: var(--font-sans), Inter, system-ui, sans-serif;
   --font-mono: var(--font-mono), "IBM Plex Mono", monospace;
 }
@@ -111,17 +129,22 @@ html {
   scroll-padding-top: 5.5rem;
   background-color: #101116;
   color: #F0EEF4;
+  overflow: clip auto;
+  max-width: 100vw;
 }
 
 body {
   background-color: #101116;
   color: #F0EEF4;
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
-  overflow-x: hidden;
+  overflow: clip auto !important;
+  max-width: 100vw;
+  width: 100%;
 }
 
 /* Custom Cursor Rules for Fine-Pointer Devices — Strict Single Cursor Enforcement */
 @media (pointer: fine) {
+
   html:has(body.has-custom-cursor),
   body.has-custom-cursor,
   body.has-custom-cursor *:not(input):not(textarea):not(select):not([contenteditable="true"]) {
@@ -145,6 +168,7 @@ body {
 .focus-ring {
   outline: none;
 }
+
 .focus-ring:focus-visible {
   outline: 2px solid #8387C3;
   outline-offset: 2px;
@@ -154,13 +178,16 @@ body {
 ::-webkit-scrollbar {
   width: 7px;
 }
+
 ::-webkit-scrollbar-track {
   background: #101116;
 }
+
 ::-webkit-scrollbar-thumb {
   background: #252838;
   border-radius: 4px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: #8387C3;
 }
@@ -179,7 +206,7 @@ body {
 
 /* Delicate Architectural Blueprint Grid (Streamlined 2-Pass Grid for GPU Compositor Efficiency) */
 .bg-blueprint-grid {
-  background-image: 
+  background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
   background-size: 64px 64px;
@@ -215,7 +242,13 @@ body {
 
 /* Typography Helpers */
 .font-editorial {
-  font-family: var(--font-serif);
+  font-family: var(--font-serif), var(--font-editorial), "Cormorant Garamond", "Bodoni Moda", "Didot", Georgia, serif;
+}
+
+.font-display-editorial {
+  font-family: var(--font-editorial), "Bodoni Moda", var(--font-serif), Georgia, serif;
+  font-optical-sizing: auto;
+  font-feature-settings: "liga" 1, "kern" 1;
 }
 
 .font-code {
@@ -224,7 +257,7 @@ body {
 
 /* Fluid Micro-Interactions & Hover Transitions */
 .card-interactive {
-  transition: 
+  transition:
     border-color var(--motion-standard) var(--ease-fluid),
     transform var(--motion-standard) var(--ease-fluid),
     box-shadow var(--motion-standard) var(--ease-fluid);
@@ -244,19 +277,21 @@ body {
 .img-reveal-settle {
   transition: transform 600ms var(--ease-fluid), filter 500ms var(--ease-fluid);
 }
+
 .img-reveal-settle:hover {
   transform: scale(1.02);
 }
 
 /* Button & Link Tap Feedback */
 .btn-fluid {
-  transition: 
+  transition:
     background-color var(--motion-fast) var(--ease-fluid),
     color var(--motion-fast) var(--ease-fluid),
     border-color var(--motion-fast) var(--ease-fluid),
     transform var(--motion-fast) var(--ease-fluid),
     box-shadow var(--motion-fast) var(--ease-fluid);
 }
+
 .btn-fluid:active {
   transform: scale(0.975);
 }
@@ -266,6 +301,7 @@ body {
   position: relative;
   transition: color var(--motion-fast) var(--ease-fluid);
 }
+
 .link-editorial::after {
   content: "";
   position: absolute;
@@ -278,66 +314,83 @@ body {
   transform-origin: right;
   transition: transform var(--motion-standard) var(--ease-fluid);
 }
+
 .link-editorial:hover::after {
   transform: scaleX(1);
   transform-origin: left;
 }
 
-/* Cosmic Atmospheric Drift Animations (Slow & Peaceful 45s-65s cycle) */
-@keyframes cosmicDrift {
-  0%, 100% {
-    transform: translate(0, 0) scale(1);
-    opacity: 0.75;
+/* ==========================================================================
+   Dappled Light Ambient Window System (Hardware-Accelerated Architectural Light)
+   ========================================================================== */
+:root {
+  --dappled-bg: #0A0A0A;
+  --dappled-surface: #101116;
+  --dappled-light-color: rgba(143, 125, 255, 0.28);
+  --dappled-light-core: rgba(196, 184, 255, 0.20);
+  --dappled-light-diffusion: rgba(143, 125, 255, 0.14);
+  --dappled-shadow-tint: rgba(181, 176, 209, 0.14);
+  --dappled-shadow-core: #090712;
+  --dappled-cloud-cycle: 24s;
+}
+
+@keyframes dappledCloudModulation {
+
+  0%,
+  100% {
+    opacity: 0.88;
   }
-  50% {
-    transform: translate(-30px, 20px) scale(1.05);
-    opacity: 0.90;
+
+  46% {
+    opacity: 1;
+  }
+
+  76% {
+    opacity: 0.80;
   }
 }
 
-@keyframes cosmicDriftSlow {
-  0%, 100% {
-    transform: translate(0, 0) scale(1);
-    opacity: 0.70;
-  }
-  50% {
-    transform: translate(25px, -25px) scale(1.04);
-    opacity: 0.85;
-  }
+.dappled-cloud-modulation {
+  animation: dappledCloudModulation var(--dappled-cloud-cycle, 26s) ease-in-out infinite;
 }
 
-.animate-cosmic-drift {
-  animation: cosmicDrift 50s ease-in-out infinite alternate;
-}
-
-.animate-cosmic-drift-slow {
-  animation: cosmicDriftSlow 65s ease-in-out infinite alternate;
+.dappled-paused * {
+  animation-play-state: paused !important;
 }
 
 /* ==========================================================================
    Hero Typography Motion: Cinematic Typewriter, Glitch & Light Sweep
    ========================================================================== */
 
-/* Glitch Design Tokens */
+/* Glitch & Editorial Motion Design Tokens */
 :root {
-  --glitch-offset-sm: 3.5px;
-  --glitch-offset-md: 6.5px;
-  --glitch-offset-lg: 10.5px;
-  --glitch-offset-max: 12px;
-  --glitch-cyan: #00E5FF;
-  --glitch-red: #FF2A55;
-  --glitch-lavender: #8387C3;
-  --glitch-white: #F0EEF4;
+  --glitch-offset-sm: 5px;
+  --glitch-offset-md: 11px;
+  --glitch-offset-lg: 17px;
+  --glitch-cyan: #22E6FF;
+  --glitch-red: #FF3B9A;
+  --glitch-lavender: #C4A1FF;
+  --glitch-violet: #A86BFF;
+  --glitch-white: #FFFFFF;
+  --hero-pearl-ivory: #F4EEE8;
+  --hero-lavender-main: #B58AFF;
+  --hero-lavender-highlight: #D9B9FF;
+  --hero-lavender-secondary: #9872E8;
 }
 
 /* 1. Refined Typewriter Cursor Blink (550ms period) */
 @keyframes heroCursorBlink {
-  0%, 45% {
+
+  0%,
+  45% {
     opacity: 1;
   }
-  50%, 95% {
+
+  50%,
+  95% {
     opacity: 0;
   }
+
   100% {
     opacity: 1;
   }
@@ -348,296 +401,378 @@ body {
   will-change: opacity;
 }
 
-/* 2. Effect A & B: Multi-Slice Cyan Chromatic Channel Keyframes (0.6s) */
-@keyframes cinematicGlitchBurst1 {
-  0% {
-    clip-path: inset(100% 0 0 0);
-    transform: translate3d(0, 0, 0);
-    opacity: 0;
+/* 1a. Refined Archival Typewriter Cursor (600ms breathing period) */
+@keyframes heroCursorArchivalBlink {
+
+  0%,
+  42% {
+    opacity: 1;
+    transform: scaleY(1);
+    box-shadow: 0 0 10px rgba(182, 161, 232, 0.75), 0 0 2px rgba(255, 255, 255, 0.9);
   }
-  /* Burst 1: Initial subtle chromatic tick (3.5px) */
-  8% {
-    clip-path: inset(18% 0 58% 0);
-    transform: translate3d(calc(-1 * var(--glitch-offset-sm)), 0, 0);
-    opacity: 0.88;
+
+  48%,
+  92% {
+    opacity: 0.15;
+    transform: scaleY(0.96);
+    box-shadow: 0 0 4px rgba(182, 161, 232, 0.25);
   }
-  16% {
-    clip-path: inset(100% 0 0 0);
-    transform: translate3d(0, 0, 0);
-    opacity: 0;
-  }
-  /* Burst 2: Horizontal strip displacement (6.5px) */
-  24% {
-    clip-path: inset(44% 0 32% 0);
-    transform: translate3d(var(--glitch-offset-md), -0.5px, 0);
-    opacity: 0.92;
-  }
-  32% {
-    clip-path: inset(100% 0 0 0);
-    transform: translate3d(0, 0, 0);
-    opacity: 0;
-  }
-  /* Burst 3: MAXIMUM SIGNAL CORRUPTION (11px peak burst + glow) */
-  40% {
-    clip-path: inset(26% 0 46% 0);
-    transform: translate3d(calc(-1 * var(--glitch-offset-lg)), 0, 0);
-    opacity: 0.96;
-    filter: drop-shadow(0 0 5px rgba(0, 229, 255, 0.75));
-  }
-  52% {
-    clip-path: inset(100% 0 0 0);
-    transform: translate3d(0, 0, 0);
-    opacity: 0;
-  }
-  /* Burst 4: High-frequency slice jitter (4.5px) */
-  64% {
-    clip-path: inset(72% 0 8% 0);
-    transform: translate3d(4.5px, 0, 0);
-    opacity: 0.85;
-  }
-  72% {
-    clip-path: inset(100% 0 0 0);
-    transform: translate3d(0, 0, 0);
-    opacity: 0;
-  }
-  /* Burst 5: Fine archival resolve micro-tick (2px) */
-  82% {
-    clip-path: inset(8% 0 84% 0);
-    transform: translate3d(-2px, 0, 0);
-    opacity: 0.65;
-  }
-  90% {
-    clip-path: inset(100% 0 0 0);
-    transform: translate3d(0, 0, 0);
-    opacity: 0;
-  }
+
   100% {
-    clip-path: inset(100% 0 0 0);
-    transform: translate3d(0, 0, 0);
-    opacity: 0;
+    opacity: 1;
+    transform: scaleY(1);
+    box-shadow: 0 0 10px rgba(182, 161, 232, 0.75), 0 0 2px rgba(255, 255, 255, 0.9);
   }
 }
 
-/* 3. Effect A & B: Multi-Slice Red Chromatic Channel Keyframes (0.6s) */
-@keyframes cinematicGlitchBurst2 {
+.hero-cursor-archival {
+  background: #B6A1E8;
+  animation: heroCursorArchivalBlink 0.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: opacity, transform;
+}
+
+/* 1b. Subtle Anticipation Light Trace between ARYAN and KELKAR */
+@keyframes anticipationTrace {
   0% {
-    clip-path: inset(100% 0 0 0);
-    transform: translate3d(0, 0, 0);
+    width: 0px;
     opacity: 0;
+    transform: translateX(0);
   }
-  /* Burst 1: Initial subtle chromatic tick (3px counter-offset) */
-  8% {
-    clip-path: inset(62% 0 16% 0);
-    transform: translate3d(var(--glitch-offset-sm), 0, 0);
-    opacity: 0.82;
+
+  30% {
+    width: 90px;
+    opacity: 0.8;
   }
-  16% {
-    clip-path: inset(100% 0 0 0);
-    transform: translate3d(0, 0, 0);
-    opacity: 0;
-  }
-  /* Burst 2: Horizontal strip displacement (-6px) */
-  24% {
-    clip-path: inset(12% 0 68% 0);
-    transform: translate3d(calc(-1 * var(--glitch-offset-md)), 0.5px, 0);
-    opacity: 0.88;
-  }
-  32% {
-    clip-path: inset(100% 0 0 0);
-    transform: translate3d(0, 0, 0);
-    opacity: 0;
-  }
-  /* Burst 3: MAXIMUM SIGNAL CORRUPTION (10.5px peak burst + glow) */
-  40% {
-    clip-path: inset(54% 0 14% 0);
-    transform: translate3d(var(--glitch-offset-lg), 0, 0);
-    opacity: 0.94;
-    filter: drop-shadow(0 0 5px rgba(255, 42, 85, 0.75));
-  }
-  52% {
-    clip-path: inset(100% 0 0 0);
-    transform: translate3d(0, 0, 0);
-    opacity: 0;
-  }
-  /* Burst 4: High-frequency slice jitter (-4.5px) */
-  64% {
-    clip-path: inset(30% 0 52% 0);
-    transform: translate3d(-4.5px, 0, 0);
-    opacity: 0.82;
-  }
-  72% {
-    clip-path: inset(100% 0 0 0);
-    transform: translate3d(0, 0, 0);
-    opacity: 0;
-  }
-  /* Burst 5: Fine archival resolve micro-tick (2px) */
-  82% {
-    clip-path: inset(82% 0 6% 0);
-    transform: translate3d(2px, 0, 0);
+
+  75% {
+    width: 140px;
     opacity: 0.6;
+    transform: translateX(20px);
   }
-  90% {
-    clip-path: inset(100% 0 0 0);
+
+  100% {
+    width: 160px;
+    opacity: 0;
+    transform: translateX(45px);
+  }
+}
+
+.hero-anticipation-trace {
+  background: linear-gradient(90deg, transparent, #B6A1E8 30%, #D7C9F3 70%, transparent);
+  box-shadow: 0 0 8px rgba(182, 161, 232, 0.6);
+  animation: anticipationTrace 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 1c. Final Period Signature Illumination */
+@keyframes periodSignatureBloom {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+
+  35% {
+    transform: scale(1.35);
+    opacity: 0.95;
+    box-shadow: 0 0 14px rgba(182, 161, 232, 0.95);
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 0.3;
+    box-shadow: 0 0 4px rgba(182, 161, 232, 0.35);
+  }
+}
+
+.hero-period-bloom {
+  animation: periodSignatureBloom 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Luminous Editorial Typography Treatments matching Reference Image 3 */
+.hero-text-aryan {
+  color: #F8F6FC;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF8FF 40%, #E8E2F4 85%, #D4CCE5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 14px rgba(255, 255, 255, 0.22));
+}
+
+.hero-text-kelkar {
+  color: #CDB5FF;
+  background: linear-gradient(180deg, #F0E8FF 0%, #D4BEFF 30%, #B082F8 65%, #8C52E5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 20px rgba(176, 130, 248, 0.45)) drop-shadow(0 4px 12px rgba(15, 10, 30, 0.8));
+}
+
+.hero-period-orb {
+  display: inline-block;
+  width: 0.19em;
+  height: 0.19em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, #E9DEFF 35%, #C098FF 70%, #8B5CF6 100%);
+  box-shadow: 0 0 10px rgba(220, 195, 255, 0.95), 0 0 22px rgba(168, 120, 255, 0.75), 0 0 35px rgba(139, 92, 246, 0.5);
+  vertical-align: 0.08em;
+  margin-left: 0.06em;
+}
+
+@keyframes sparkleGlint {
+
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.9);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.hero-diamond-glint {
+  animation: sparkleGlint 3s ease-in-out infinite;
+}
+
+/* 2. Effect A: Continuous Multi-Slice Electric Cyan Chromatic Tear Keyframes (0.6s) */
+@keyframes cinematicGlitchBurst1 {
+
+  0%,
+  100% {
+    clip-path: inset(100% -0.22em 0 -0.22em);
     transform: translate3d(0, 0, 0);
     opacity: 0;
   }
-  100% {
-    clip-path: inset(100% 0 0 0);
+
+  3% {
+    clip-path: inset(6% -0.22em 62% -0.22em);
+    transform: translate3d(calc(-1 * var(--glitch-offset-md)), -1px, 0) skewX(-6deg);
+    opacity: 0.98;
+  }
+
+  16% {
+    clip-path: inset(36% -0.22em 28% -0.22em);
+    transform: translate3d(var(--glitch-offset-lg), 1px, 0) skewX(6deg);
+    opacity: 1;
+  }
+
+  30% {
+    clip-path: inset(16% -0.22em 46% -0.22em);
+    transform: translate3d(calc(-1 * var(--glitch-offset-lg)), 0, 0) skewX(-5deg);
+    opacity: 0.98;
+  }
+
+  46% {
+    clip-path: inset(56% -0.22em 12% -0.22em);
+    transform: translate3d(var(--glitch-offset-md), -1px, 0) skewX(4deg);
+    opacity: 0.96;
+  }
+
+  62% {
+    clip-path: inset(24% -0.22em 40% -0.22em);
+    transform: translate3d(calc(-1 * var(--glitch-offset-md)), 1px, 0) skewX(-3deg);
+    opacity: 0.94;
+  }
+
+  78% {
+    clip-path: inset(62% -0.22em 10% -0.22em);
+    transform: translate3d(var(--glitch-offset-sm), 0, 0);
+    opacity: 0.9;
+  }
+
+  92% {
+    clip-path: inset(100% -0.22em 0 -0.22em);
     transform: translate3d(0, 0, 0);
     opacity: 0;
   }
 }
 
-/* 4. Effect C & D: Base Layer Micro-Jitter & Frame Corruption Flash */
+/* 3. Effect B: Continuous Multi-Slice Magenta-Violet Chromatic Tear Keyframes (0.6s) */
+@keyframes cinematicGlitchBurst2 {
+
+  0%,
+  100% {
+    clip-path: inset(100% -0.22em 0 -0.22em);
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+
+  3% {
+    clip-path: inset(52% -0.22em 14% -0.22em);
+    transform: translate3d(var(--glitch-offset-md), 1px, 0) skewX(6deg);
+    opacity: 0.98;
+  }
+
+  16% {
+    clip-path: inset(10% -0.22em 58% -0.22em);
+    transform: translate3d(calc(-1 * var(--glitch-offset-lg)), -1px, 0) skewX(-6deg);
+    opacity: 1;
+  }
+
+  30% {
+    clip-path: inset(44% -0.22em 18% -0.22em);
+    transform: translate3d(var(--glitch-offset-lg), 0, 0) skewX(5deg);
+    opacity: 0.98;
+  }
+
+  46% {
+    clip-path: inset(8% -0.22em 60% -0.22em);
+    transform: translate3d(calc(-1 * var(--glitch-offset-md)), 1px, 0) skewX(-4deg);
+    opacity: 0.96;
+  }
+
+  62% {
+    clip-path: inset(54% -0.22em 14% -0.22em);
+    transform: translate3d(var(--glitch-offset-md), -1px, 0) skewX(3deg);
+    opacity: 0.94;
+  }
+
+  78% {
+    clip-path: inset(26% -0.22em 44% -0.22em);
+    transform: translate3d(calc(-1 * var(--glitch-offset-sm)), 0, 0);
+    opacity: 0.9;
+  }
+
+  92% {
+    clip-path: inset(100% -0.22em 0 -0.22em);
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+}
+
+/* 4. Effect C & D: Base Layer Physical Jitter & Signal Dropout Flash */
 @keyframes heroBaseJitterFlash {
-  0%, 100% {
-    transform: translate3d(0, 0, 0);
-    filter: brightness(1) contrast(1);
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) skewX(0deg);
+    opacity: 1;
   }
+
   8% {
-    transform: translate3d(-1px, 0, 0);
-    filter: brightness(1.06) contrast(1.03);
+    transform: translate3d(-3.5px, 0, 0) skewX(-3deg);
+    opacity: 0.88;
   }
-  14% {
-    transform: translate3d(0, 0, 0);
-    filter: brightness(1);
+
+  18% {
+    transform: translate3d(4px, 0.5px, 0) skewX(3.5deg);
+    opacity: 0.72;
   }
-  24% {
-    transform: translate3d(2px, 0, 0);
-    filter: brightness(1.1) contrast(1.06);
-  }
+
   28% {
-    transform: translate3d(-1.5px, 0, 0);
-    filter: brightness(1);
+    transform: translate3d(-2.5px, -0.5px, 0) skewX(-2deg);
+    opacity: 0.96;
   }
-  /* Peak Frame Corruption Flash */
-  40% {
-    transform: translate3d(2.5px, 0, 0);
-    filter: brightness(1.24) contrast(1.14);
+
+  42% {
+    transform: translate3d(3.5px, 0, 0) skewX(2.5deg);
+    opacity: 0.78;
   }
-  44% {
-    transform: translate3d(-2px, 0, 0);
-    filter: brightness(1.16) contrast(1.08);
+
+  56% {
+    transform: translate3d(-2px, 0, 0) skewX(-1deg);
+    opacity: 0.94;
   }
-  48% {
-    transform: translate3d(1px, 0, 0);
-    filter: brightness(1.08);
-  }
-  52% {
-    transform: translate3d(0, 0, 0);
-    filter: brightness(1) contrast(1);
-  }
-  64% {
-    transform: translate3d(-1px, 0, 0);
-  }
-  68% {
-    transform: translate3d(0, 0, 0);
-  }
-  82% {
-    transform: translate3d(1px, 0, 0);
-  }
-  86% {
-    transform: translate3d(0, 0, 0);
+
+  72% {
+    transform: translate3d(1px, 0, 0) skewX(0deg);
+    opacity: 1;
   }
 }
 
 .hero-base-jitter-flash {
-  animation: heroBaseJitterFlash 0.6s steps(1, end) forwards;
-  will-change: transform;
+  animation: heroBaseJitterFlash 0.55s steps(1, end) forwards;
+  will-change: transform, opacity;
 }
 
-/* 5. Effect E: Scanlines & Digital Raster Texture Overlay */
+/* 5. Effect E: Digital Glitch Raster Scanline Overlay */
 @keyframes glitchScanlinesAnim {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 0;
   }
-  8%, 18% {
-    opacity: 0.25;
-  }
-  24%, 32% {
-    opacity: 0.45;
-  }
-  40%, 52% {
-    opacity: 0.65; /* Peak scanline visibility */
-  }
-  64%, 74% {
+
+  8%,
+  26% {
     opacity: 0.3;
   }
-  82% {
+
+  38%,
+  56% {
+    opacity: 0.45;
+  }
+
+  68%,
+  80% {
+    opacity: 0.22;
+  }
+
+  90% {
     opacity: 0;
   }
 }
 
 .hero-glitch-scanlines {
-  background: repeating-linear-gradient(
-    0deg,
-    rgba(131, 135, 195, 0.22) 0px,
-    rgba(131, 135, 195, 0.22) 1.5px,
-    transparent 1.5px,
-    transparent 4px
-  );
+  background: repeating-linear-gradient(0deg,
+      rgba(165, 160, 220, 0.24) 0px,
+      rgba(165, 160, 220, 0.24) 1.5px,
+      transparent 1.5px,
+      transparent 4px);
   mix-blend-mode: screen;
-  animation: glitchScanlinesAnim 0.6s steps(1, end) forwards;
+  animation: glitchScanlinesAnim 0.55s steps(1, end) forwards;
   will-change: opacity;
 }
 
-/* 6. Effect G: Occasional Ambient Micro-Glitch */
-@keyframes ambientGlitch1 {
-  0%, 100% {
-    clip-path: inset(100% 0 0 0);
-    transform: translate3d(0, 0, 0);
-    opacity: 0;
-  }
-  25% {
-    clip-path: inset(32% 0 48% 0);
-    transform: translate3d(-2.5px, 0, 0);
-    opacity: 0.75;
-  }
-  65% {
-    clip-path: inset(68% 0 12% 0);
-    transform: translate3d(2px, 0, 0);
-    opacity: 0.7;
-  }
-}
-
-@keyframes ambientGlitch2 {
-  0%, 100% {
-    clip-path: inset(100% 0 0 0);
-    transform: translate3d(0, 0, 0);
-    opacity: 0;
-  }
-  25% {
-    clip-path: inset(58% 0 22% 0);
-    transform: translate3d(2.5px, 0, 0);
-    opacity: 0.7;
-  }
-  65% {
-    clip-path: inset(18% 0 62% 0);
-    transform: translate3d(-2px, 0, 0);
-    opacity: 0.65;
-  }
-}
-
-.hero-glitch-ambient .hero-glitch-line::before {
-  color: var(--glitch-cyan, #00E5FF);
-  mix-blend-mode: screen;
-  animation: ambientGlitch1 0.18s steps(1, end) forwards;
-  will-change: transform, opacity;
-  z-index: 10;
-}
-
-.hero-glitch-ambient .hero-glitch-line::after {
-  color: var(--glitch-red, #FF2A55);
-  mix-blend-mode: screen;
-  animation: ambientGlitch2 0.18s steps(1, end) forwards;
-  will-change: transform, opacity;
-  z-index: 11;
-}
-
-/* 7. Glitch Line Pseudo-Element Bindings */
+/* 7. Glitch Line Pseudo-Element Bindings (display & connected signature typography) */
 .hero-glitch-line {
   position: relative;
-  display: block;
+}
+
+.hero-glitch-line--display {
+  font-weight: 700;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  font-feature-settings: "kern" 0;
+}
+
+.hero-aryan-ink {
+  color: var(--hero-pearl-ivory, #F4EEE8);
+  background-image: linear-gradient(152deg,
+      #FFFDFB 0%,
+      var(--hero-pearl-ivory, #F4EEE8) 44%,
+      #D6C6D5 74%,
+      #EFE3EC 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-glitch-line--signature {
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures contextual;
+}
+
+.hero-signature-tilt {
+  transform: skewX(-7deg);
+  transform-origin: left bottom;
+}
+
+.hero-signature-ink {
+  color: var(--hero-lavender-main, #B58AFF);
+  background-image: linear-gradient(122deg,
+      var(--hero-lavender-highlight, #D9B9FF) 0%,
+      var(--hero-lavender-main, #B58AFF) 46%,
+      var(--hero-lavender-secondary, #9872E8) 84%,
+      #CCA9FF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: filter 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .hero-signature-ink,
+.group:focus-visible .hero-signature-ink {
+  filter: brightness(1.07);
 }
 
 .hero-glitch-line::before,
@@ -645,48 +780,361 @@ body {
   content: attr(data-text);
   position: absolute;
   inset: 0;
+  padding: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+  font-kerning: inherit;
+  font-variant-ligatures: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  -webkit-text-fill-color: currentColor;
   pointer-events: none;
   user-select: none;
   opacity: 0;
 }
 
 .hero-glitch-active .hero-glitch-line::before {
-  color: var(--glitch-cyan, #00E5FF);
-  mix-blend-mode: screen;
+  color: var(--glitch-red, #FF3B9A);
+  mix-blend-mode: normal;
+  text-shadow: -3px 0 rgba(255, 59, 154, 0.82), 1.5px 0 rgba(255, 59, 154, 0.48), 0 0 12px rgba(255, 59, 154, 0.42);
   animation: cinematicGlitchBurst1 0.6s steps(1, end) forwards;
   will-change: transform, opacity;
-  z-index: 10;
+  z-index: 12;
 }
 
 .hero-glitch-active .hero-glitch-line::after {
-  color: var(--glitch-red, #FF2A55);
-  mix-blend-mode: screen;
+  color: var(--glitch-cyan, #22E6FF);
+  mix-blend-mode: normal;
+  text-shadow: 3px 0 rgba(34, 230, 255, 0.82), -1.5px 0 rgba(34, 230, 255, 0.48), 0 0 12px rgba(34, 230, 255, 0.42);
   animation: cinematicGlitchBurst2 0.6s steps(1, end) forwards;
   will-change: transform, opacity;
-  z-index: 11;
+  z-index: 13;
 }
 
-/* 8. Specular Lavender Light Sweep */
-@keyframes lavenderSweep {
-  0% {
-    transform: translateX(-115%) skewX(-18deg);
+/* 6. Effect G: Occasional Ambient Micro-Glitch */
+@keyframes ambientGlitch1 {
+
+  0%,
+  100% {
+    clip-path: inset(100% -0.22em 0 -0.22em);
+    transform: translate3d(0, 0, 0);
     opacity: 0;
   }
+
   20% {
-    opacity: 0.9;
+    clip-path: inset(28% -0.22em 44% -0.22em);
+    transform: translate3d(-6px, 0, 0) skewX(-3deg);
+    opacity: 0.88;
   }
-  80% {
-    opacity: 0.9;
+
+  60% {
+    clip-path: inset(64% -0.22em 12% -0.22em);
+    transform: translate3d(5px, 0, 0) skewX(2deg);
+    opacity: 0.82;
   }
+}
+
+@keyframes ambientGlitch2 {
+
+  0%,
   100% {
-    transform: translateX(215%) skewX(-18deg);
+    clip-path: inset(100% -0.22em 0 -0.22em);
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+
+  20% {
+    clip-path: inset(56% -0.22em 18% -0.22em);
+    transform: translate3d(6px, 0, 0) skewX(3deg);
+    opacity: 0.85;
+  }
+
+  60% {
+    clip-path: inset(16% -0.22em 60% -0.22em);
+    transform: translate3d(-5px, 0, 0) skewX(-2deg);
+    opacity: 0.8;
+  }
+}
+
+.hero-glitch-ambient .hero-glitch-line::before {
+  color: var(--glitch-cyan, #22E6FF);
+  mix-blend-mode: normal;
+  animation: ambientGlitch1 0.18s steps(1, end) forwards;
+  will-change: transform, opacity;
+  z-index: 12;
+}
+
+.hero-glitch-ambient .hero-glitch-line::after {
+  color: var(--glitch-red, #FF3B9A);
+  mix-blend-mode: normal;
+  animation: ambientGlitch2 0.18s steps(1, end) forwards;
+  will-change: transform, opacity;
+  z-index: 13;
+}
+
+/* Temporal Echo Ghost Displacement (Phase 06 Glitch Phase D) */
+@keyframes glitchTemporalEcho {
+
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+
+  12% {
+    opacity: 0.42;
+    transform: translate3d(-12px, -1px, 0) skewX(-5deg);
+  }
+
+  28% {
+    opacity: 0.2;
+    transform: translate3d(10px, 1px, 0) skewX(3deg);
+  }
+
+  48% {
+    opacity: 0.48;
+    transform: translate3d(-8px, 0, 0) skewX(4deg);
+  }
+
+  70% {
+    opacity: 0.22;
+    transform: translate3d(5px, 0, 0);
+  }
+
+  85% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-glitch-echo {
+  animation: glitchTemporalEcho 0.6s steps(1, end) forwards;
+  will-change: transform, opacity;
+}
+
+/* 8. Existing Specular Lavender Light Sweep Beam */
+@keyframes lavenderSweep {
+  0% {
+    transform: translateX(-120%) skewX(-15deg);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.85;
+  }
+
+  80% {
+    opacity: 0.85;
+  }
+
+  100% {
+    transform: translateX(220%) skewX(-15deg);
     opacity: 0;
   }
 }
 
 .hero-light-sweep-beam {
-  animation: lavenderSweep 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: lavenderSweep 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   will-change: transform, opacity;
+}
+
+/* 8b. Signature Effect: Post-Reveal Spectral Sheen (one-shot ink reflection) */
+@keyframes postRevealSpectralSheen {
+  0% {
+    background-position: 155% 0;
+    opacity: 0;
+  }
+
+  16% {
+    opacity: 0.92;
+  }
+
+  84% {
+    opacity: 0.92;
+  }
+
+  100% {
+    background-position: -55% 0;
+    opacity: 0;
+  }
+}
+
+.hero-spectral-sheen-char {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: -0.1em;
+  padding-right: 0.1em;
+  pointer-events: none;
+  user-select: none;
+  background-image: linear-gradient(118deg,
+      transparent 0%,
+      transparent 35%,
+      rgba(245, 243, 252, 0.92) 48%,
+      rgba(196, 192, 248, 0.72) 55%,
+      transparent 68%,
+      transparent 100%);
+  background-size: 280% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: postRevealSpectralSheen 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: opacity;
+}
+
+.hero-spectral-sheen-word {
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  font-kerning: inherit;
+  font-variant-ligatures: inherit;
+  pointer-events: none;
+  user-select: none;
+  background-image: linear-gradient(118deg,
+      transparent 0%,
+      transparent 35%,
+      rgba(248, 246, 255, 0.94) 48%,
+      rgba(196, 192, 248, 0.78) 55%,
+      transparent 68%,
+      transparent 100%);
+  background-size: 260% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: postRevealSpectralSheen 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  will-change: opacity;
+}
+
+/* 8c. Scoped Hero Celestial Orbital, Signature Underline, Brackets & Star Highlights */
+.hero-signature-flourish {
+  stroke-dasharray: 380;
+  transition:
+    stroke-dashoffset 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.26s ease-out;
+}
+
+.group:hover .hero-signature-flourish,
+.group:focus-visible .hero-signature-flourish {
+  opacity: 0.95 !important;
+}
+
+@keyframes heroUnderlineHighlightSweep {
+  0% {
+    stroke-dashoffset: 90;
+    opacity: 0;
+  }
+
+  22% {
+    opacity: 0.95;
+  }
+
+  82% {
+    opacity: 0.88;
+  }
+
+  100% {
+    stroke-dashoffset: -360;
+    opacity: 0;
+  }
+}
+
+.hero-underline-gleam {
+  stroke-dasharray: 52 380;
+  stroke-dashoffset: 90;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero-underline-gleam--active,
+.group:hover .hero-underline-gleam,
+.group:focus-visible .hero-underline-gleam {
+  animation: heroUnderlineHighlightSweep 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-corner-bracket {
+  opacity: 0;
+  transform: scale(0.94);
+  transition:
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-corner-bracket--visible {
+  opacity: 0.64;
+  transform: scale(1);
+}
+
+.group:hover .hero-corner-bracket--visible,
+.group:focus-visible .hero-corner-bracket--visible {
+  opacity: 0.9;
+}
+
+.hero-signature-star {
+  opacity: 0;
+  transform: scale(0.55) rotate(-14deg);
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.08s,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
+}
+
+.hero-signature-star--visible {
+  opacity: 0.96;
+  transform: scale(1) rotate(0deg);
+}
+
+.group:hover .hero-signature-star--visible,
+.group:focus-visible .hero-signature-star--visible {
+  opacity: 1;
+  transform: scale(1.16) rotate(10deg);
+}
+
+.hero-underline-spark {
+  opacity: 0;
+  transform: scale(0.5);
+  transition:
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.16s,
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.16s;
+}
+
+.hero-underline-spark--visible {
+  opacity: 0.92;
+  transform: scale(1);
+}
+
+.group:hover .hero-underline-spark--visible,
+.group:focus-visible .hero-underline-spark--visible {
+  opacity: 1;
+  transform: scale(1.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-signature-flourish {
+    stroke-dashoffset: 0 !important;
+    opacity: 0.94 !important;
+  }
+
+  .hero-signature-star,
+  .hero-underline-spark,
+  .hero-glitch-line--signature {
+    opacity: 1 !important;
+    clip-path: none !important;
+  }
+
+  .hero-corner-bracket {
+    opacity: 0.62 !important;
+    transform: none !important;
+  }
+
+  .hero-underline-gleam {
+    display: none !important;
+  }
 }
 
 /* 9. Archival Downward Micro-Scan Line */
@@ -695,12 +1143,15 @@ body {
     top: 0%;
     opacity: 0;
   }
+
   25% {
-    opacity: 0.75;
+    opacity: 0.6;
   }
+
   80% {
-    opacity: 0.75;
+    opacity: 0.6;
   }
+
   100% {
     top: 100%;
     opacity: 0;
@@ -718,9 +1169,12 @@ body {
 
 /* 10. Primary Portrait Cinematic Breathing (16s cycle) */
 @keyframes portraitBreathing {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: scale(1) translate3d(0, 0, 0);
   }
+
   50% {
     transform: scale(1.018) translate3d(0, -3px, 0);
   }
@@ -732,9 +1186,12 @@ body {
 
 /* 11. Secondary Photograph Subtle Archival Drift (11s cycle) */
 @keyframes floatingPhotoDrift {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translate3d(0, 0, 0) rotate(0deg);
   }
+
   50% {
     transform: translate3d(0, -5px, 0) rotate(0.6deg);
   }
@@ -744,46 +1201,203 @@ body {
   animation: floatingPhotoDrift 11s ease-in-out infinite;
 }
 
-/* ==========================================================================
-   Eternal Reset: Fractured Glass Shard Floating Drift (Hardware-Accelerated)
-   ========================================================================== */
-@keyframes floatSlow {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
-  }
-  33% {
-    transform: translate3d(5px, -14px, 0) rotate(1.4deg);
-  }
-  66% {
-    transform: translate3d(-7px, -7px, 0) rotate(-1.6deg);
-  }
+/* 12. Seamless Feathered Portrait Edge Masks (Main + Floating Portraits)
+   Layer 1 (hero-portrait-feather): pure CSS multi-gradient mask-composite intersection,
+   providing smooth perimeter fade in every browser including limited SVG-filter setups.
+   Layer 2 (hero-portrait-svg-mask): inline SVG <mask> with feTurbulence edge breakup
+   applied strictly to the mask geometry (never distorting or blurring portrait pixels). */
+.hero-portrait-feather {
+  --portrait-fade-dark: var(--observatory-canvas, #05040a);
+  --portrait-fade-graphite: var(--graphite-base, #101116);
+  -webkit-mask-image:
+    linear-gradient(
+      to right,
+      transparent 0%,
+      transparent 1.5%,
+      rgba(0, 0, 0, 0.10) 5.5%,
+      rgba(0, 0, 0, 0.48) 12%,
+      rgba(0, 0, 0, 0.88) 18.5%,
+      #000000 23.5%,
+      #000000 82%,
+      rgba(0, 0, 0, 0.85) 88.5%,
+      rgba(0, 0, 0, 0.36) 95%,
+      transparent 98.5%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      transparent 1.5%,
+      rgba(0, 0, 0, 0.12) 4.5%,
+      rgba(0, 0, 0, 0.54) 10%,
+      rgba(0, 0, 0, 0.90) 15.5%,
+      #000000 19.5%,
+      #000000 72%,
+      rgba(0, 0, 0, 0.86) 80%,
+      rgba(0, 0, 0, 0.50) 88%,
+      rgba(0, 0, 0, 0.16) 94.5%,
+      transparent 98.5%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 88% 86% at 52% 46%,
+      #000000 72%,
+      rgba(0, 0, 0, 0.82) 86%,
+      rgba(0, 0, 0, 0.36) 95%,
+      transparent 99%,
+      transparent 100%
+    );
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-image:
+    linear-gradient(
+      to right,
+      transparent 0%,
+      transparent 1.5%,
+      rgba(0, 0, 0, 0.10) 5.5%,
+      rgba(0, 0, 0, 0.48) 12%,
+      rgba(0, 0, 0, 0.88) 18.5%,
+      #000000 23.5%,
+      #000000 82%,
+      rgba(0, 0, 0, 0.85) 88.5%,
+      rgba(0, 0, 0, 0.36) 95%,
+      transparent 98.5%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      transparent 1.5%,
+      rgba(0, 0, 0, 0.12) 4.5%,
+      rgba(0, 0, 0, 0.54) 10%,
+      rgba(0, 0, 0, 0.90) 15.5%,
+      #000000 19.5%,
+      #000000 72%,
+      rgba(0, 0, 0, 0.86) 80%,
+      rgba(0, 0, 0, 0.50) 88%,
+      rgba(0, 0, 0, 0.16) 94.5%,
+      transparent 98.5%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 88% 86% at 52% 46%,
+      #000000 72%,
+      rgba(0, 0, 0, 0.82) 86%,
+      rgba(0, 0, 0, 0.36) 95%,
+      transparent 99%,
+      transparent 100%
+    );
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+  mask-composite: intersect;
 }
 
-@keyframes floatMedium {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
-  }
-  40% {
-    transform: translate3d(-9px, -16px, 0) rotate(-2.2deg);
-  }
-  75% {
-    transform: translate3d(7px, -5px, 0) rotate(1.9deg);
-  }
+.hero-floating-portrait-feather {
+  -webkit-mask-image:
+    linear-gradient(
+      to right,
+      transparent 0%,
+      transparent 1.5%,
+      rgba(0, 0, 0, 0.20) 5.5%,
+      rgba(0, 0, 0, 0.68) 12%,
+      #000000 18%,
+      #000000 82%,
+      rgba(0, 0, 0, 0.68) 88%,
+      rgba(0, 0, 0, 0.20) 94.5%,
+      transparent 98.5%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      transparent 1.5%,
+      rgba(0, 0, 0, 0.16) 5.5%,
+      rgba(0, 0, 0, 0.64) 12.5%,
+      #000000 19%,
+      #000000 82%,
+      rgba(0, 0, 0, 0.66) 89%,
+      rgba(0, 0, 0, 0.18) 94.5%,
+      transparent 98.5%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 88% 86% at 50% 52%,
+      #000000 72%,
+      rgba(0, 0, 0, 0.80) 86%,
+      rgba(0, 0, 0, 0.30) 95%,
+      transparent 100%
+    );
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-image:
+    linear-gradient(
+      to right,
+      transparent 0%,
+      transparent 1.5%,
+      rgba(0, 0, 0, 0.20) 5.5%,
+      rgba(0, 0, 0, 0.68) 12%,
+      #000000 18%,
+      #000000 82%,
+      rgba(0, 0, 0, 0.68) 88%,
+      rgba(0, 0, 0, 0.20) 94.5%,
+      transparent 98.5%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      transparent 1.5%,
+      rgba(0, 0, 0, 0.16) 5.5%,
+      rgba(0, 0, 0, 0.64) 12.5%,
+      #000000 19%,
+      #000000 82%,
+      rgba(0, 0, 0, 0.66) 89%,
+      rgba(0, 0, 0, 0.18) 94.5%,
+      transparent 98.5%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 88% 86% at 50% 52%,
+      #000000 72%,
+      rgba(0, 0, 0, 0.80) 86%,
+      rgba(0, 0, 0, 0.30) 95%,
+      transparent 100%
+    );
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+  mask-composite: intersect;
+}
+
+.hero-portrait-svg-mask {
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+  mask-mode: luminance;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
+
+  *,
+  ::before,
+  ::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+
   .card-interactive:hover,
   .btn-fluid:active,
   .img-reveal-settle:hover,
   .portrait-cinematic-breath,
-  .floating-photo-drift {
+  .floating-photo-drift,
+  .animate-pulse,
+  .animate-spin,
+  .animate-ping,
+  .dappled-cloud-modulation {
     animation: none !important;
     transform: none !important;
+    will-change: auto !important;
   }
 }

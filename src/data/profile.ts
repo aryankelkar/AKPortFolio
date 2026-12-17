@@ -58,7 +58,7 @@ export const profileData: ProfileData = {
   headline: "I build digital products, explore intelligent systems, and turn complex problems into practical experiences.",
   supportingStatement:
     "A Third Year Information Technology student at Vidyalankar Institute of Technology (VIT), Mumbai. Building across software engineering, applied machine learning, and human-centered design with purpose, technical rigor, and curiosity.",
-  email: "aryan.kelkar@example.com", // Configurable direct email
+  email: "aryan.kelkar@vit.edu.in", // Verified official academic contact email
   github: "https://github.com/aryankelkar",
   linkedin: "https://linkedin.com/in/aryankelkar",
   resumeUrl: "/resume.pdf",
@@ -96,7 +96,7 @@ export const profileData: ProfileData = {
       aspectRatio: "4/5",
     },
     documentaryPhoto: {
-      src: "/images/aryan/documentary-hd.jpg",
+      src: "/images/aryan/documentary-hd.webp",
       alt: "Aryan Kelkar — Atmospheric documentary photograph in misty mountain landscape",
       caption: "Field exploration // Perspective beyond the screen",
       date: "2024",
@@ -121,8 +121,8 @@ export const profileData: ProfileData = {
     degree: "Bachelor of Technology (B.Tech)",
     field: "Information Technology",
     institution: "Vidyalankar Institute of Technology, Mumbai",
-    status: "Third Year Undergraduate",
-    expectedGraduation: "2026",
+    status: "B.Tech Undergraduate",
+    expectedGraduation: "2028",
     highlights: [
       "Third Year B.Tech student in Information Technology at Vidyalankar Institute of Technology (VIT), Mumbai",
       "Event Head for 'ALGORYTHM' under the Technical Council (part of Student Council of VIT)",

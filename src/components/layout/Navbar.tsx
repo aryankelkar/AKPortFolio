@@ -152,12 +152,12 @@ export function Navbar() {
           {/* Brand */}
           <Link
             href="/"
-            className="group flex items-center gap-2.5 text-[#F0EEF4] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8387C3] rounded"
+            className="group shrink-0 flex items-center gap-2.5 text-[#F0EEF4] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8387C3] rounded"
           >
-            <span className="font-editorial text-xl sm:text-2xl font-normal tracking-wide group-hover:text-[#8387C3] transition-colors duration-300">
+            <span className="font-editorial text-lg sm:text-xl lg:text-2xl font-normal tracking-wide whitespace-nowrap group-hover:text-[#8387C3] transition-colors duration-300">
               ARYAN KELKAR
             </span>
-            <span className="hidden sm:inline-block font-code text-[10px] text-[#8387C3] bg-[#171924] px-2 py-0.5 rounded border border-[rgba(255,255,255,0.08)] tracking-widest group-hover:border-[rgba(131,135,195,0.3)] transition-colors duration-300">
+            <span className="hidden lg:inline-block font-code text-[10px] text-[#8387C3] bg-[#171924] px-2 py-0.5 rounded border border-[rgba(255,255,255,0.08)] tracking-widest group-hover:border-[rgba(131,135,195,0.3)] transition-colors duration-300">
               ARCHIVE
             </span>
           </Link>
@@ -165,7 +165,7 @@ export function Navbar() {
           {/* Desktop Navigation Dock */}
           <nav
             aria-label="Main Navigation"
-            className="hidden md:flex items-center gap-1 lg:gap-2 bg-[#171924]/95 p-1.5 rounded-full border border-[rgba(255,255,255,0.12)] shadow-lg shadow-black/40 transition-all duration-300"
+            className="hidden md:flex items-center gap-0.5 lg:gap-2 bg-[#171924]/95 p-1 lg:p-1.5 rounded-full border border-[rgba(255,255,255,0.12)] shadow-lg shadow-black/40 transition-all duration-300"
           >
             {NAV_LINKS.map((link) => {
               const isSectionActive = isHome && activeSection === link.sectionId;
@@ -181,7 +181,7 @@ export function Navbar() {
                   key={link.label}
                   href={link.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`relative font-code text-xs tracking-widest px-3.5 py-1.5 rounded-full transition-all duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8387C3] ${
+                  className={`relative whitespace-nowrap font-code text-[11px] lg:text-xs tracking-[0.12em] lg:tracking-widest px-2.5 lg:px-3.5 py-1.5 rounded-full transition-all duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8387C3] ${
                     isActive
                       ? "text-[#F0EEF4] font-semibold"
                       : "text-[#959BB5] hover:text-[#F0EEF4] hover:bg-white/[0.05]"
@@ -226,7 +226,7 @@ export function Navbar() {
               href={profileData.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-fluid group inline-flex items-center gap-1.5 font-code text-xs tracking-wider text-[#F0EEF4] bg-[#1E2130] hover:bg-[#262A3E] hover:border-[rgba(131,135,195,0.4)] hover:shadow-[0_0_14px_rgba(131,135,195,0.2)] px-3.5 py-1.5 rounded-full border border-[rgba(255,255,255,0.12)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8387C3] ml-1 transition-all duration-300"
+              className="btn-fluid group shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 font-code text-[11px] lg:text-xs tracking-wider text-[#F0EEF4] bg-[#1E2130] hover:bg-[#262A3E] hover:border-[rgba(131,135,195,0.4)] hover:shadow-[0_0_14px_rgba(131,135,195,0.2)] px-2.5 lg:px-3.5 py-1.5 rounded-full border border-[rgba(255,255,255,0.12)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8387C3] ml-1 transition-all duration-300"
             >
               <FileText className="w-3.5 h-3.5 text-[#8387C3]" />
               <span>RÉSUMÉ</span>
@@ -341,4 +341,3 @@ export function Navbar() {
     </header>
   );
 }
-

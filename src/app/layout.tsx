@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter, IBM_Plex_Mono } from "next/font/google";
+import { Cormorant_Garamond, Bodoni_Moda, Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { CosmicBackground } from "@/components/ui/CosmicBackground";
 import { EternalResetLoader } from "@/components/ui/EternalResetLoader";
@@ -11,6 +11,14 @@ const serifFont = Cormorant_Garamond({
   variable: "--font-serif",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+const editorialFont = Bodoni_Moda({
+  variable: "--font-editorial",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
   style: ["normal", "italic"],
   display: "swap",
 });
@@ -91,7 +99,7 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${serifFont.variable} ${sansFont.variable} ${monoFont.variable}`}
+      className={`${serifFont.variable} ${editorialFont.variable} ${sansFont.variable} ${monoFont.variable}`}
     >
       <body
         suppressHydrationWarning

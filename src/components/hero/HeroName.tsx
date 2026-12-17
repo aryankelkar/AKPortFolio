@@ -224,7 +224,7 @@ export function HeroName() {
 
     const t1 = setTimeout(() => {
       setAnimState((prev) => ({ ...prev, isGlitching: false }));
-    }, 280);
+    }, 520);
 
     const t2 = setTimeout(() => {
       setSweepActive(false);
@@ -239,13 +239,14 @@ export function HeroName() {
 
   const showCursor = animState.showCursor && !shouldReduceMotion;
   const cursorLine = animState.cursorLine;
+  const showPostRevealSheen = animState.phase === "COMPLETE" && !shouldReduceMotion;
 
   const isGlitching = (animState.isGlitching || ambientGlitch) && !shouldReduceMotion;
   const glitchModifierClass = animState.isGlitching
     ? "hero-glitch-active"
     : ambientGlitch
-    ? "hero-glitch-ambient"
-    : "";
+      ? "hero-glitch-ambient"
+      : "";
 
   return (
     <h1
@@ -253,9 +254,8 @@ export function HeroName() {
       onMouseEnter={handleInteraction}
       onFocus={handleInteraction}
       tabIndex={0}
-      className={`font-editorial text-5xl sm:text-6xl md:text-7xl lg:text-[6.2rem] xl:text-[7.2rem] 2xl:text-[7.8rem] font-normal tracking-tight text-[#F0EEF4] leading-[0.9] select-none relative group cursor-default outline-none focus-visible:ring-1 focus-visible:ring-[#8387C3]/40 rounded-sm transition-colors duration-200 ${
-        isGlitching ? glitchModifierClass : ""
-      }`}
+      className={`font-display-editorial text-[2.85rem] sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.5rem] 2xl:text-[7.1rem] font-normal tracking-[-0.025em] text-[#F0EEF4] leading-[0.92] select-none relative w-fit group cursor-default outline-none focus-visible:ring-1 focus-visible:ring-[#A5A0DC]/45 rounded-sm transition-colors duration-200 ${isGlitching ? glitchModifierClass : ""
+        }`}
     >
       {/* Screen-reader only accessible label */}
       <span className="sr-only">Aryan Kelkar.</span>
@@ -263,19 +263,18 @@ export function HeroName() {
       {/* Main Visible Typography Layer with Effect C: Micro-Jitter & Effect D: Frame Corruption Flash */}
       <span
         aria-hidden="true"
-        className={`block relative transition-opacity duration-300 ${
-          animState.isGlitching && !shouldReduceMotion ? "hero-base-jitter-flash" : ""
-        }`}
+        className={`block relative transition-opacity duration-300 ${animState.isGlitching && !shouldReduceMotion ? "hero-base-jitter-flash" : ""
+          }`}
       >
-        {/* Line 1: ARYAN */}
+        {/* Line 1: ARYAN — upright high-contrast Bodoni Moda (weight 500) */}
         <span
-          className="hero-glitch-line block whitespace-nowrap overflow-visible"
+          className="hero-glitch-line block w-fit font-medium whitespace-nowrap overflow-visible drop-shadow-[0_2px_14px_rgba(5,4,10,0.45)]"
           data-text="ARYAN"
         >
           {/* Cursor at position 0 before typing begins */}
           {showCursor && cursorLine === 1 && animState.chars1 === 0 && (
             <span className="inline-block w-0 relative align-baseline">
-              <span className="absolute left-0 bottom-[0.08em] h-[0.82em] w-[2px] sm:w-[3px] lg:w-[4px] bg-[#8387C3] shadow-[0_0_8px_rgba(131,135,195,0.7)] hero-cursor-blink pointer-events-none" />
+              <span className="absolute left-0 bottom-[0.1em] h-[0.78em] w-[2px] sm:w-[2.5px] lg:w-[3px] bg-[#A5A0DC] shadow-[0_0_8px_rgba(165,160,220,0.65)] hero-cursor-blink pointer-events-none" />
             </span>
           )}
 
@@ -285,31 +284,38 @@ export function HeroName() {
             return (
               <span key={`l1-${index}`} className="inline-block relative">
                 <span
-                  className={`inline-block transition-all duration-120 ${
-                    isRevealed
-                      ? "opacity-100 translate-y-0 filter-none"
-                      : "opacity-0 translate-y-1.5 blur-[1px]"
-                  }`}
+                  className={`inline-block transition-[opacity,transform,filter] duration-135 ease-out ${isRevealed
+                    ? "opacity-100 translate-y-0 filter-none"
+                    : "opacity-0 translate-y-[3px] blur-[0.75px]"
+                    }`}
                 >
                   {char}
                 </span>
+                {showPostRevealSheen && isRevealed && (
+                  <span
+                    className="hero-spectral-sheen-char"
+                    style={{ animationDelay: `${380 + index * 46}ms` }}
+                  >
+                    {char}
+                  </span>
+                )}
                 {hasCursor && (
-                  <span className="absolute left-full bottom-[0.08em] h-[0.82em] w-[2px] sm:w-[3px] lg:w-[4px] bg-[#8387C3] shadow-[0_0_8px_rgba(131,135,195,0.7)] hero-cursor-blink pointer-events-none" />
+                  <span className="absolute left-full bottom-[0.1em] h-[0.78em] w-[2px] sm:w-[2.5px] lg:w-[3px] bg-[#A5A0DC] shadow-[0_0_8px_rgba(165,160,220,0.65)] hero-cursor-blink pointer-events-none" />
                 )}
               </span>
             );
           })}
         </span>
 
-        {/* Line 2: KELKAR. */}
+        {/* Line 2: KELKAR. — expressive italic Bodoni Moda (weight 400, 1.06em) */}
         <span
-          className="hero-glitch-line block whitespace-nowrap overflow-visible italic font-light text-[#8387C3] transition-colors duration-400 group-hover:text-[#F0EEF4]"
+          className="hero-glitch-line block w-fit mt-[0.04em] pr-[0.08em] text-[1.06em] italic font-normal tracking-[-0.02em] whitespace-nowrap overflow-visible text-[#A5A0DC] transition-colors duration-300 group-hover:text-[#BAB5EB] drop-shadow-[0_2px_16px_rgba(5,4,10,0.5)]"
           data-text="KELKAR."
         >
           {/* Cursor at position 0 before typing begins on line 2 */}
           {showCursor && cursorLine === 2 && animState.chars2 === 0 && (
             <span className="inline-block w-0 relative align-baseline">
-              <span className="absolute left-0 bottom-[0.08em] h-[0.82em] w-[2px] sm:w-[3px] lg:w-[4px] bg-[#8387C3] shadow-[0_0_8px_rgba(131,135,195,0.7)] hero-cursor-blink pointer-events-none" />
+              <span className="absolute left-0 bottom-[0.1em] h-[0.78em] w-[2px] sm:w-[2.5px] lg:w-[3px] bg-[#A5A0DC] shadow-[0_0_8px_rgba(165,160,220,0.65)] hero-cursor-blink pointer-events-none" />
             </span>
           )}
 
@@ -319,16 +325,23 @@ export function HeroName() {
             return (
               <span key={`l2-${index}`} className="inline-block relative">
                 <span
-                  className={`inline-block transition-all duration-120 ${
-                    isRevealed
-                      ? "opacity-100 translate-y-0 filter-none"
-                      : "opacity-0 translate-y-1.5 blur-[1px]"
-                  }`}
+                  className={`inline-block transition-[opacity,transform,filter] duration-135 ease-out ${isRevealed
+                    ? "opacity-100 translate-y-0 filter-none"
+                    : "opacity-0 translate-y-[3px] blur-[0.75px]"
+                    }`}
                 >
                   {char}
                 </span>
+                {showPostRevealSheen && isRevealed && (
+                  <span
+                    className="hero-spectral-sheen-char"
+                    style={{ animationDelay: `${450 + index * 42}ms` }}
+                  >
+                    {char}
+                  </span>
+                )}
                 {hasCursor && (
-                  <span className="absolute left-full bottom-[0.08em] h-[0.82em] w-[2px] sm:w-[3px] lg:w-[4px] bg-[#8387C3] shadow-[0_0_8px_rgba(131,135,195,0.7)] hero-cursor-blink pointer-events-none" />
+                  <span className="absolute left-full bottom-[0.1em] h-[0.78em] w-[2px] sm:w-[2.5px] lg:w-[3px] bg-[#A5A0DC] shadow-[0_0_8px_rgba(165,160,220,0.65)] hero-cursor-blink pointer-events-none" />
                 )}
               </span>
             );
@@ -336,11 +349,24 @@ export function HeroName() {
         </span>
       </span>
 
+      {/* Temporal Echo Ghost Displacement Layer during active Glitch Burst */}
+      {animState.isGlitching && !shouldReduceMotion && (
+        <span
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none select-none hero-glitch-echo z-10 text-[#A86BFF]/55"
+        >
+          <span className="block w-fit font-medium whitespace-nowrap">ARYAN</span>
+          <span className="block w-fit mt-[0.04em] pr-[0.08em] text-[1.06em] italic font-normal tracking-[-0.02em] whitespace-nowrap text-[#22E6FF]/50">
+            KELKAR.
+          </span>
+        </span>
+      )}
+
       {/* Effect E: Digital Glitch Raster Scanline Overlay */}
       {animState.isGlitching && !shouldReduceMotion && (
         <div
           aria-hidden="true"
-          className="absolute inset-0 pointer-events-none select-none hero-glitch-scanlines z-20 rounded-sm"
+          className="absolute -inset-x-2 inset-y-0 pointer-events-none select-none hero-glitch-scanlines z-20 [mask-image:radial-gradient(ellipse_at_center,black_48%,transparent_98%)]"
         />
       )}
 
@@ -348,17 +374,17 @@ export function HeroName() {
       {animState.isGlitching && !shouldReduceMotion && (
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#00E5FF]/60 via-[#A5A9E6]/90 to-transparent pointer-events-none hero-scan-line z-30"
+          className="absolute inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#7CE8FF]/55 to-transparent pointer-events-none hero-scan-line z-30"
         />
       )}
 
-      {/* Lavender Specular Light Sweep Beam */}
+      {/* Existing Specular Lavender Light Sweep Beam (preserved on glitch & hover) */}
       {sweepActive && !shouldReduceMotion && (
         <div
           aria-hidden="true"
-          className="absolute inset-0 pointer-events-none overflow-hidden mix-blend-screen z-30 rounded-lg"
+          className="absolute inset-0 pointer-events-none overflow-hidden mix-blend-screen z-30 [mask-image:linear-gradient(to_bottom,transparent,black_22%,black_78%,transparent)]"
         >
-          <div className="absolute top-0 bottom-0 w-32 sm:w-48 lg:w-64 bg-gradient-to-r from-transparent via-[#8387C3]/65 to-transparent blur-[3px] hero-light-sweep-beam" />
+          <div className="absolute top-0 bottom-0 w-36 sm:w-52 lg:w-64 bg-gradient-to-r from-transparent via-[#A5A0DC]/45 to-transparent hero-light-sweep-beam" />
         </div>
       )}
     </h1>

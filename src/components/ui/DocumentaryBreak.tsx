@@ -4,6 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import { profileData } from "@/data/profile";
+import { EASINGS, DURATIONS, VIEWPORT_CONFIG } from "@/lib/motion";
 
 export function DocumentaryBreak() {
   const photo = profileData.photos.documentaryPhoto;
@@ -15,8 +16,8 @@ export function DocumentaryBreak() {
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          viewport={VIEWPORT_CONFIG}
+          transition={{ duration: DURATIONS.heading, ease: EASINGS.softCinematic }}
           className="rounded-3xl bg-[#171924] border border-[rgba(255,255,255,0.08)] overflow-hidden shadow-2xl grid grid-cols-1 lg:grid-cols-12 items-center"
         >
           {/* Photo Column with Editorial Mask Reveal */}
@@ -41,8 +42,13 @@ export function DocumentaryBreak() {
               </span>
             </div>
 
-            <h3 className="font-editorial text-3xl sm:text-4xl text-[#F0EEF4] font-normal leading-tight">
-              Engineering is shaped by the world outside the terminal.
+            <h3 className="font-display-editorial text-3xl sm:text-4xl tracking-[-0.02em] text-[#F2F0F8] font-medium leading-[1.15]">
+              <span className="bg-gradient-to-b from-[#FFFFFF] via-[#F2F0F8] to-[#CBD0EE] bg-clip-text text-transparent">
+                Engineering is shaped by the world outside the
+              </span>{" "}
+              <span className="italic font-normal text-[#9BA0DC] pr-[0.06em]">
+                terminal.
+              </span>
             </h3>
 
             <p className="text-sm sm:text-base text-[#959BB5] leading-relaxed font-light">
